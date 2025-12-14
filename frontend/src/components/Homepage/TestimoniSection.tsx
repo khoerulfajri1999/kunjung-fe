@@ -72,7 +72,7 @@ export default function TestimoniSection() {
             <Swiper
                 modules={[Navigation]}
                 spaceBetween={24}
-                slidesPerView={1}
+                slidesPerView={1.15}
                 navigation={{
                     nextEl: ".custom-next",
                     prevEl: ".custom-prev",
