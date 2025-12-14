@@ -38,7 +38,7 @@ export default function ContactPage() {
                             rounded-2xl
                             border border-black
                             bg-[#FAF8F3]
-                            px-5 pt-5
+                            px-5
                             text-[16px]
                             outline-none
                             "
@@ -87,7 +87,7 @@ export default function ContactPage() {
                             rounded-2xl
                             border border-black
                             bg-[#FAF8F3]
-                            px-5 pt-5
+                            px-5
                             text-[16px]
                             outline-none
                             "
@@ -137,7 +137,7 @@ export default function ContactPage() {
                             rounded-2xl
                             border border-black
                             bg-[#FAF8F3]
-                            px-5 pt-5
+                            px-5
                             text-[16px]
                             outline-none
                             "
