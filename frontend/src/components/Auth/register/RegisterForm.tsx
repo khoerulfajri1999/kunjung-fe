@@ -12,88 +12,135 @@ export default function RegisterForm() {
             {/* Grid 2 kolom */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* First Name */}
-                <div>
+                <div className="relative">
                     <input
-                        type="text"
-                        placeholder="First name*"
-                        className="w-full border border-gray-300 rounded-md px-4 py-2 bg-transparent focus:ring-1 focus:ring-gray-400 focus:outline-none"
-                        required
+                    type="text"
+                    id="first-name"
+                    placeholder=" "
+                    required
+                    className="peer w-full h-[56px] rounded-2xl border border-black bg-[#FAF8F3] px-5 text-[16px] outline-none"
                     />
+                    <label
+                    htmlFor="first-name"
+                    className="absolute left-5 top-1/2 -translate-y-1/2 text-[16px] text-gray-400 bg-[#FAF8F3] px-2 transition-all duration-200
+                        peer-focus:top-0 peer-focus:text-[12px] peer-focus:text-black peer-focus:-translate-y-1/2
+                        peer-not-placeholder-shown:top-0 peer-not-placeholder-shown:text-[12px] peer-not-placeholder-shown:text-black peer-not-placeholder-shown:-translate-y-1/2"
+                    >
+                    First name*
+                    </label>
                 </div>
 
                 {/* Last Name */}
-                <div>
+                <div className="relative">
                     <input
-                        type="text"
-                        placeholder="Last name"
-                        className="w-full border border-gray-300 rounded-md px-4 py-2 bg-transparent focus:ring-1 focus:ring-gray-400 focus:outline-none"
+                    type="text"
+                    id="last-name"
+                    placeholder=" "
+                    className="peer w-full h-[56px] rounded-2xl border border-black bg-[#FAF8F3] px-5 text-[16px] outline-none"
                     />
+                    <label
+                    htmlFor="last-name"
+                    className="absolute left-5 top-1/2 -translate-y-1/2 text-[16px] text-gray-400 bg-[#FAF8F3] px-2 transition-all duration-200
+                        peer-focus:top-0 peer-focus:text-[12px] peer-focus:text-black peer-focus:-translate-y-1/2
+                        peer-not-placeholder-shown:top-0 peer-not-placeholder-shown:text-[12px] peer-not-placeholder-shown:text-black peer-not-placeholder-shown:-translate-y-1/2"
+                    >
+                    Last name
+                    </label>
                 </div>
 
                 {/* Email */}
-                <div>
+                <div className="relative">
                     <input
-                        type="email"
-                        placeholder="Email*"
-                        className="w-full border border-gray-300 rounded-md px-4 py-2 bg-transparent focus:ring-1 focus:ring-gray-400 focus:outline-none"
-                        required
+                    type="email"
+                    id="email"
+                    placeholder=" "
+                    required
+                    className="peer w-full h-[56px] rounded-2xl border border-black bg-[#FAF8F3] px-5 text-[16px] outline-none"
                     />
+                    <label
+                    htmlFor="email"
+                    className="absolute left-5 top-1/2 -translate-y-1/2 text-[16px] text-gray-400 bg-[#FAF8F3] px-2 transition-all duration-200
+                        peer-focus:top-0 peer-focus:text-[12px] peer-focus:text-black peer-focus:-translate-y-1/2
+                        peer-not-placeholder-shown:top-0 peer-not-placeholder-shown:text-[12px] peer-not-placeholder-shown:text-black peer-not-placeholder-shown:-translate-y-1/2"
+                    >
+                    Email*
+                    </label>
                 </div>
 
                 {/* Confirm Email */}
-                <div>
+                <div className="relative">
                     <input
-                        type="email"
-                        placeholder="Confirm email*"
-                        className="w-full border border-gray-300 rounded-md px-4 py-2 bg-transparent focus:ring-1 focus:ring-gray-400 focus:outline-none"
-                        required
+                    type="email"
+                    id="confirm-email"
+                    placeholder=" "
+                    required
+                    className="peer w-full h-[56px] rounded-2xl border border-black bg-[#FAF8F3] px-5 text-[16px] outline-none"
                     />
+                    <label
+                    htmlFor="confirm-email"
+                    className="absolute left-5 top-1/2 -translate-y-1/2 text-[16px] text-gray-400 bg-[#FAF8F3] px-2 transition-all duration-200
+                        peer-focus:top-0 peer-focus:text-[12px] peer-focus:text-black peer-focus:-translate-y-1/2
+                        peer-not-placeholder-shown:top-0 peer-not-placeholder-shown:text-[12px] peer-not-placeholder-shown:text-black peer-not-placeholder-shown:-translate-y-1/2"
+                    >
+                    Confirm email*
+                    </label>
                 </div>
 
                 {/* Password */}
-                <div className="relative flex items-center">
+                <div className="relative">
                     <input
-                        type={showPassword ? "text" : "password"}
-                        placeholder="Password*"
-                        className="w-full border border-gray-300 rounded-md px-4 py-2 pr-10 bg-transparent focus:ring-1 focus:ring-gray-400 focus:outline-none"
-                        required
+                    type={showPassword ? "text" : "password"}
+                    id="password"
+                    placeholder=" "
+                    required
+                    className="peer w-full h-[56px] rounded-2xl border border-black bg-[#FAF8F3] px-5 pr-12 text-[16px] outline-none"
                     />
-                    <button
-                        type="button"
-                        onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3 text-gray-500 hover:text-gray-700"
-                        aria-label="Toggle password visibility"
+                    <label
+                    htmlFor="password"
+                    className="absolute left-5 top-1/2 -translate-y-1/2 text-[16px] text-gray-400 bg-[#FAF8F3] px-2 transition-all duration-200
+                        peer-focus:top-0 peer-focus:text-[12px] peer-focus:text-black peer-focus:-translate-y-1/2
+                        peer-not-placeholder-shown:top-0 peer-not-placeholder-shown:text-[12px] peer-not-placeholder-shown:text-black peer-not-placeholder-shown:-translate-y-1/2"
                     >
-                        {showPassword ? (
-                            <EyeOff size={18} strokeWidth={1.5} />
-                        ) : (
-                            <Eye size={18} strokeWidth={1.5} />
-                        )}
+                    Password*
+                    </label>
+
+                    <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700"
+                    >
+                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                     </button>
                 </div>
 
                 {/* Confirm Password */}
-                <div className="relative flex items-center">
+                <div className="relative">
                     <input
-                        type={showConfirmPassword ? "text" : "password"}
-                        placeholder="Confirm password*"
-                        className="w-full border border-gray-300 rounded-md px-4 py-2 pr-10 bg-transparent focus:ring-1 focus:ring-gray-400 focus:outline-none"
-                        required
+                    type={showConfirmPassword ? "text" : "password"}
+                    id="confirm-password"
+                    placeholder=" "
+                    required
+                    className="peer w-full h-[56px] rounded-2xl border border-black bg-[#FAF8F3] px-5 pr-12 text-[16px] outline-none"
                     />
-                    <button
-                        type="button"
-                        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                        className="absolute right-3 text-gray-500 hover:text-gray-700"
-                        aria-label="Toggle confirm password visibility"
+                    <label
+                    htmlFor="confirm-password"
+                    className="absolute left-5 top-1/2 -translate-y-1/2 text-[16px] text-gray-400 bg-[#FAF8F3] px-2 transition-all duration-200
+                        peer-focus:top-0 peer-focus:text-[12px] peer-focus:text-black peer-focus:-translate-y-1/2
+                        peer-not-placeholder-shown:top-0 peer-not-placeholder-shown:text-[12px] peer-not-placeholder-shown:text-black peer-not-placeholder-shown:-translate-y-1/2"
                     >
-                        {showConfirmPassword ? (
-                            <EyeOff size={18} strokeWidth={1.5} />
-                        ) : (
-                            <Eye size={18} strokeWidth={1.5} />
-                        )}
+                    Confirm password*
+                    </label>
+
+                    <button
+                    type="button"
+                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700"
+                    >
+                    {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                     </button>
                 </div>
             </div>
+
 
             {/* Newsletter */}
             <div className="flex items-center pt-2">
@@ -114,7 +161,7 @@ export default function RegisterForm() {
             <div className="flex justify-start">
                 <button
                     type="submit"
-                    className="w-[200px] bg-[#7A3E2C] hover:bg-[#6c3827] text-white py-2.5 rounded-md transition-all"
+                    className="w-full md:w-[200px] bg-[#7A3E2C] hover:bg-[#6c3827] text-white py-2.5 rounded-md transition-all"
                 >
                     Register
                 </button>

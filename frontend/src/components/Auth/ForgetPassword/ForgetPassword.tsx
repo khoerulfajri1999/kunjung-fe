@@ -41,7 +41,7 @@ export default function ForgotPassword({ role }: ForgotPasswordFormProps) {
             </h1>
 
             {/* 🔹 Deskripsi */}
-            <p className="text-gray-600 text-[15px] leading-relaxed mb-10 font-secondary">
+            <p className="text-gray-600 text-[14px] md:text-[15px] leading-relaxed mb-10 font-secondary">
                 Please enter your email address. You will receive a link to
                 create a new password via email.
             </p>
