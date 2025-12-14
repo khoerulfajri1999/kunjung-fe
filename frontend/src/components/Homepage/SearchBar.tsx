@@ -136,11 +136,11 @@ export default function SearchBar() {
     );
 
     return (
-        <div className="max-w-5xl mx-auto px-4 mt-4 relative" ref={dropdownRef}>
-            <div className="flex items-center bg-[#FCFBF7] rounded-2xl shadow-lg border border-gray-200 overflow-hidden h-[70px] font-secondary">
+        <div className="max-w-5xl mx-auto px-6 md:px-4 mt-4 relative" ref={dropdownRef}>
+            <div className="flex items-center justify-center bg-[#FCFBF7] rounded-2xl shadow-lg border border-gray-200 overflow-hidden h-[70px] font-secondary">
                 {/* Where */}
                 <div
-                    className={`flex-1 px-6 py-3 cursor-pointer transition rounded-xl ${showWhere ? "bg-gray-200" : "hover:bg-gray-200/60"
+                    className={`hidden md:block flex-1 px-6 py-3 cursor-pointer transition rounded-xl ${showWhere ? "bg-gray-200" : "hover:bg-gray-200/60"
                         }`}
                     onClick={() => {
                         setShowWhere(!showWhere);
@@ -155,11 +155,11 @@ export default function SearchBar() {
                     </p>
                 </div>
 
-                <div className="w-px h-8 bg-gray-300" />
+                <div className="hidden md:block w-px h-8 bg-gray-300" />
 
                 {/* Check in */}
                 <div
-                    className={`flex-1 px-6 py-3 cursor-pointer transition rounded-xl ${showCheckIn ? "bg-gray-200" : "hover:bg-gray-200/60"
+                    className={`hidden md:block flex-1 px-6 py-3 cursor-pointer transition rounded-xl ${showCheckIn ? "bg-gray-200" : "hover:bg-gray-200/60"
                         }`}
                     onClick={() => {
                         setShowCheckIn(!showCheckIn);
@@ -174,11 +174,11 @@ export default function SearchBar() {
                     </p>
                 </div>
 
-                <div className="w-px h-8 bg-gray-300" />
+                <div className="hidden md:block w-px h-8 bg-gray-300" />
 
                 {/* Check out */}
                 <div
-                    className={`flex-1 px-6 py-3 cursor-pointer transition rounded-xl ${showCheckOut ? "bg-gray-200" : "hover:bg-gray-200/60"
+                    className={`hidden md:block flex-1 px-6 py-3 cursor-pointer transition rounded-xl ${showCheckOut ? "bg-gray-200" : "hover:bg-gray-200/60"
                         }`}
                     onClick={() => {
                         setShowCheckOut(!showCheckOut);
@@ -193,11 +193,11 @@ export default function SearchBar() {
                     </p>
                 </div>
 
-                <div className="w-px h-8 bg-gray-300" />
+                <div className="hidden md:block w-px h-8 bg-gray-300" />
 
                 {/* Who */}
                 <div
-                    className={`flex-1 px-6 py-3 cursor-pointer transition rounded-xl ${showGuests ? "bg-gray-200" : "hover:bg-gray-200/60"
+                    className={`hidden md:block flex-1 px-6 py-3 cursor-pointer transition rounded-xl ${showGuests ? "bg-gray-200" : "hover:bg-gray-200/60"
                         }`}
                     onClick={() => {
                         setShowGuests(!showGuests);
@@ -212,7 +212,8 @@ export default function SearchBar() {
 
                 {/* Button Search */}
                 <Link href="/searchResult">
-                    <button className="bg-[#7A3E2C] text-white w-[50px] h-[50px] rounded-2xl m-3 flex items-center justify-center hover:bg-[#5c2e20] transition">
+                    <button className="md:bg-[#7A3E2C] text-gray-500 md:text-white w-screen h-screen md:w-[50px] md:h-[50px] rounded-2xl m-3 flex items-center justify-between px-14 md:px-0 md:justify-center hover:bg-gray-100 md:hover:bg-[#5c2e20] transition">
+                        <span className=" md:hidden text-[16px] font-medium text-gray-300">Start your search</span>
                         <FiSearch size={22} />
                     </button>
                 </Link>

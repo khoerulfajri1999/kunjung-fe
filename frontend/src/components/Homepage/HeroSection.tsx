@@ -37,7 +37,7 @@ const villas: Villa[] = [
 
 export default function HeroSection() {
     return (
-        <section className="max-w-9xl mx-auto mt-8 px-4 flex flex-col md:px-10 md:h-[842px] md:grid md:grid-cols-3 md:gap-5">
+        <section className="max-w-9xl mx-auto mt-8 px-6 md:px-4 flex flex-col md:px-10 md:h-[842px] md:grid md:grid-cols-3 md:gap-5">
             {/* SLIDER */}
             <div className="relative w-full h-[400px] font-primary md:h-full md:col-span-2">
                 <Swiper

@@ -61,10 +61,14 @@ export default function Footer() {
                         alt="Kunjung Logo"
                         className="h-10 w-auto"
                     />
-
-                    <div className="text-[10px] sm:text-xs text-[#F5E9E2]/80 leading-tight lg:text-right">
-                        <p>all right reserved</p>
-                        <p>© 2025, kunjung family</p>
+                    <div className="mt-4 flex flex-row justify-between gap-3 lg:flex-row lg:items-center text-[10px] sm:text-lg font-primary items-end">
+                        <div className="text-[10px] sm:text-xs text-[#F5E9E2]/80 leading-tight lg:text-right">
+                            <p>all right reserved</p>
+                            <p>© 2025, kunjung family</p>
+                        </div>
+                        <div className="lg:hidden text-left lg:text-right text-[10px] sm:text-sm font-primary ">
+                            <p>TnC & Refund policy</p>
+                        </div>
                     </div>
                 </div>
 
@@ -81,11 +85,12 @@ export default function Footer() {
                     >
                         info@kunjungfamily.com ↗
                     </a>
+                    
 
                     <div
                         className="flex flex-row gap-2 text-[10px] sm:text-xl justify-end whitespace-nowrap"
                     >
-                        <a href="/tnc" className="hover:underline mr-8">TnC & Refund policy</a>
+                        <a href="/tnc" className="hidden lg:block hover:underline mr-8">TnC & Refund policy</a>
 
                         <a href="#" className="hover:underline">instagram</a>
                         <span>/</span>

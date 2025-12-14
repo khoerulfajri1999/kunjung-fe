@@ -135,9 +135,6 @@ export default function UserReservations() {
                                             </p>
                                         </div>
 
-                                        <button className="flex items-center justify-end gap-1 text-[16px] text-gray-500 hover:text-[#7A3E2C] transition mt-3">
-                                            see more details <Plus size={14} />
-                                        </button>
                                     </div>
                                 </div>
                             </div>

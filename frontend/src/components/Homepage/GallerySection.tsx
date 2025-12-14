@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function GallerySection() {
     return (
-        <section className="bg-[#D9CBB9] px-4 md:px-12 py-6 md:py-16">
+        <section className="bg-[#D9CBB9] px-6 md:px-12 py-6 md:py-16">
             <div className="grid grid-cols-1 gap-5 md:gap-16 font-secondary">
                 {/* Grid atas (2 kolom) */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-10">

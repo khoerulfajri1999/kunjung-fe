@@ -52,17 +52,17 @@ export default function TestimoniSection() {
     ]
 
     return (
-        <section className="px-12 pt-12 py-16">
+        <section className="px-6 md:px-12 pt-12 py-16">
             {/* Header */}
             <div className="flex justify-between items-center mb-10">
                 <div className="flex items-center space-x-3 text-[#4A3B2D]">
-                    <Star className="w-7 h-7 fill-current" />
-                    <span className="text-3xl font-semibold">4.9</span>
-                    <span className="text-gray-500 text-lg">876 Reviews</span>
+                    <Star className="w-6 h-6 md:w-7 md:h-7 fill-current" />
+                    <span className="text-2xl md-text-3xl font-semibold">4.9</span>
+                    <span className="text-gray-500 text-md md:text-lg">876 Reviews</span>
                 </div>
                 <div className="flex items-center space-x-8">
-                    <button className="text-gray-500 text-lg hover:text-[#4A3B2D]">See All Reviews</button>
-                    <button className="text-[#A06A55] text-lg font-medium flex items-center space-x-2">
+                    <button className="hidden md:block text-gray-500 text-lg hover:text-[#4A3B2D]">See All Reviews</button>
+                    <button className="text-[#A06A55] text-md md:text-lg font-medium flex items-center space-x-2">
                         <span className="underline">Add Review</span>
                     </button>
                 </div>
@@ -107,13 +107,16 @@ export default function TestimoniSection() {
             </Swiper>
 
             {/* Custom Navigation */}
-            <div className="flex justify-center gap-6 mt-10">
+            <div className="hidden md:block lex justify-center gap-6 mt-10">
                 <button className="custom-prev text-black w-10 h-10 flex items-center justify-center rounded-full">
                     <ChevronLeft className="w-5 h-5" />
                 </button>
                 <button className="custom-next text-black w-10 h-10 flex items-center justify-center rounded-full">
                     <ChevronRight className="w-5 h-5" />
                 </button>
+            </div>
+            <div className="md:hidden flex items-center space-x-8">
+                <button className=" md:hidden text-gray-400 text-2xl pt-10 hover:text-[#4A3B2D]">See All Reviews</button>
             </div>
         </section>
     )

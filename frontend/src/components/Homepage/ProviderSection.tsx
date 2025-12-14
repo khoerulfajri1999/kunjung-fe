@@ -7,7 +7,7 @@ export default function ProviderSection() {
             mt-5 w-full
         ">
             {/* Content atas */}
-            <div className="px-4 pt-8 md:px-12 md:pt-12">
+            <div className="px-6 pt-8 md:px-12 md:pt-12">
                 <h1 className="
                     font-serif leading-[1] tracking-tight
                     text-[48px] sm:text-[48px]   
@@ -26,7 +26,7 @@ export default function ProviderSection() {
             </div>
 
             {/* Footer teks kiri & kanan */}
-            <div className="flex justify-between items-end px-4 pb-6 md:px-12 md:pb-10">
+            <div className="flex justify-between items-end px-6 pb-6 md:px-12 md:pb-10">
                 <span className="
                     text-[20px] sm:text-[24px] text-white/20     
                     md:text-[80px]                      

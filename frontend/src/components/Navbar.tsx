@@ -10,6 +10,7 @@ export default function Navbar() {
     const [lastScrollY, setLastScrollY] = useState(0);
     const [openMenu, setOpenMenu] = useState(false);
     const [openFullMenu, setOpenFullMenu] = useState(false);
+    const [isClosing, setIsClosing] = useState(false);
     const [user, setUser] = useState<{ firstName: string; lastName: string } | null>(null);
 
     const dropdownRef = useRef<HTMLDivElement>(null);
@@ -68,15 +69,24 @@ export default function Navbar() {
         { name: "shoots", href: "/shoots" },
     ];
 
+    const handleCloseMenu = () => {
+        setIsClosing(true);
+        setTimeout(() => {
+            setOpenFullMenu(false);
+            setIsClosing(false);
+        }, 350);
+    };
+
+
     return (
         <>
             {/* ================= NAVBAR ================= */}
             <header
-                className={`fixed top-0 left-0 w-full backdrop-blur-sm bg-[#FCFBF7]/80 border-b border-gray-200 z-50 transition-transform duration-300 ${show ? "translate-y-0" : "-translate-y-full h-[73px]"
+                className={`fixed top-0 left-0 w-full  backdrop-blur-sm bg-[#FCFBF7]/80 border-b border-gray-200 z-50 transition-transform duration-300 ${show ? "translate-y-0" : "-translate-y-full h-[73px]"
                     }`}
             >
                 {/* DESKTOP & MOBILE CONTAINER */}
-                <div className="relative max-w-9xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-10 h-16 lg:h-20 font-secondary">
+                <div className="relative max-w-9xl mx-auto flex items-center justify-between px-6 md:px-4 lg:px-10 h-16 lg:h-20 font-secondary">
                     {/* LEFT LOGO + TEXT (text hanya muncul di desktop) */}
                     <div className="flex items-center space-x-3 lg:space-x-6">
                         <Link href="/">
@@ -199,12 +209,17 @@ export default function Navbar() {
 
             {/* ================= FULL TOP MENU (OVERLAY) ================= */}
             {openFullMenu && (
-                <div className="fixed inset-x-0 top-0 h-screen lg:h-[50vh] bg-[#7A3E2C] text-[#F5E9E2] z-[999] animate-slideInRight">
+                <div
+                    className={`fixed inset-x-0 top-0 h-screen lg:h-[50vh]
+                    bg-[#7A3E2C] text-[#F5E9E2] z-[999]
+                    ${isClosing ? "animate-slideOutRight" : "animate-slideInRight"}
+                    `}
+                >
                     {/* Sama dengan container navbar → max-w + padding */}
                     <div className="relative max-w-9xl mx-auto h-full px-4 sm:px-6 lg:px-10">
                         {/* X BUTTON */}
                         <button
-                            onClick={() => setOpenFullMenu(false)}
+                            onClick={handleCloseMenu}
                             className="absolute top-3 right-4 sm:top-4 sm:right-6 lg:top-2 lg:right-10 text-white text-4xl sm:text-5xl lg:text-7xl"
                             aria-label="Close navigation menu"
                         >
@@ -212,8 +227,8 @@ export default function Navbar() {
                         </button>
 
                         {/* MAIN MENU */}
-                        <div className="absolute top-10 left-4 sm:left-6 lg:top-5 lg:left-10 font-primary">
-                            <nav className="text-[32px] sm:text-[40px] lg:text-[48px] leading-tight flex flex-wrap gap-x-2 gap-y-1 max-w-5xl">
+                        <div className="absolute me-10 sm-me-0 top-10 left-4 sm:left-6 lg:top-5 lg:left-10 font-primary">
+                            <nav className="text-[42px] sm:text-[40px] lg:text-[48px] leading-tight flex flex-wrap gap-x-2 gap-y-1 max-w-5xl">
                                 <Link href="/" className={linkClass("/")}>
                                     home
                                 </Link>
@@ -258,9 +273,16 @@ export default function Navbar() {
                                     className="h-10 max-w-full lg:mx-0"
                                     alt="Kunjung"
                                 />
+                                <div
+                                className="mt-4 flex flex-row justify-between gap-3 lg:flex-row lg:items-center text-[10px] sm:text-lg font-primary items-end"
+                            >
                                 <div className="text-left lg:text-right text-[10px] sm:text-sm font-primary">
                                     <p>all right reserved</p>
                                     <p>© 2025, kunjung family</p>
+                                </div>
+                                <div className="lg:hidden text-left lg:text-right text-[10px] sm:text-sm font-primary ">
+                                    <p>TnC & Refund policy</p>
+                                </div>
                                 </div>
                             </div>
 
@@ -277,9 +299,13 @@ export default function Navbar() {
                                     info@kunjungfamily.com ↗
                                 </a>
 
+
                                 <div
                                     className="flex flex-row gap-2 text-[10px] sm:text-xl justify-end whitespace-nowrap"
                                 >
+                                    <div className="hidden lg:block text-left lg:text-right px-10 font-primary ">
+                                        <p>TnC & Refund policy</p>
+                                    </div>
                                     <a href="#" className="hover:underline">instagram</a>
                                     <span>/</span>
                                     <a href="#" className="hover:underline">tiktok</a>
@@ -292,7 +318,7 @@ export default function Navbar() {
 
                             {/* SEARCH BAR – hanya mobile, biar sama seperti desain */}
                             <div className="mt-6 lg:hidden">
-                                <div className="flex items-center justify-between rounded-full border border-[#F5E9E2] px-5 py-3 text-sm">
+                                <div className="flex items-center justify-between rounded-2xl border border-[#F5E9E2] px-5 py-6 text-sm mb-5">
                                     <span className="text-[#F5E9E2]/70">
                                         start your search
                                     </span>
@@ -335,6 +361,18 @@ export default function Navbar() {
                 }
                 .animate-slideInRight {
                     animation: slideInRight 0.35s ease-out;
+                }
+                
+                @keyframes slideOutRight {
+                from {
+                    transform: translateX(0);
+                }
+                to {
+                    transform: translateX(100%);
+                }
+                }
+                .animate-slideOutRight {
+                animation: slideOutRight 0.35s ease-in forwards;
                 }
             `}</style>
         </>
