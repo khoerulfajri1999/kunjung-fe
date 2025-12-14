@@ -35,7 +35,7 @@ export default function ForgotPassword({ role }: ForgotPasswordFormProps) {
     return (
         <div className="w-full max-w-md text-center">
             {/* 🔹 Title */}
-            <h1 className="text-[48px] font-serif text-gray-900 mb-3 text-center font-primary leading-tight">
+            <h1 className="text-[33px] md:text-[48px] font-serif text-gray-900 mb-3 text-center font-primary leading-tight">
                 <span className="block">Forgot</span>
                 <span className="block -mt-2">your password?</span>
             </h1>
@@ -50,13 +50,56 @@ export default function ForgotPassword({ role }: ForgotPasswordFormProps) {
             {!sent ? (
                 <form onSubmit={handleSubmit} className="space-y-6 text-left">
                     <div>
-                        <input
-                            type="email"
-                            placeholder="Email*"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            className="w-full border border-gray-300 rounded-md px-4 py-2 bg-transparent focus:ring-1 focus:ring-gray-400 focus:outline-none"
-                        />
+                        <div className="relative w-full">
+                            <input
+                                type="email"
+                                id="login-email"
+                                placeholder=" "
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                required
+                                className="
+                                peer
+                                w-full
+                                h-[56px]
+                                rounded-2xl
+                                border border-black
+                                bg-[#FAF8F3]
+                                px-5
+                                text-[16px]
+                                outline-none
+                                "
+                            />
+
+                            <label
+                                htmlFor="login-email"
+                                className="
+                                pointer-events-none
+                                absolute
+                                left-5
+                                top-1/2
+                                -translate-y-1/2
+                                text-[16px]
+                                text-gray-400
+                                transition-all
+                                duration-200
+                                bg-[#FAF8F3]
+                                px-2
+
+                                peer-focus:top-0
+                                peer-focus:text-[12px]
+                                peer-focus:text-black
+                                peer-focus:-translate-y-1/2
+
+                                peer-not-placeholder-shown:top-0
+                                peer-not-placeholder-shown:text-[12px]
+                                peer-not-placeholder-shown:text-black
+                                peer-not-placeholder-shown:-translate-y-1/2
+                                "
+                            >
+                                Email*
+                            </label>
+                        </div>
                         {error && (
                             <p className="text-red-600 text-sm mt-1">{error}</p>
                         )}
@@ -66,7 +109,7 @@ export default function ForgotPassword({ role }: ForgotPasswordFormProps) {
                     <div className="flex justify-start">
                         <button
                             type="submit"
-                            className="bg-[#7A3E2C] hover:bg-[#6c3827] text-white px-6 py-2.5 rounded-md transition-all text-[15px] font-medium font-secondary"
+                            className="w-full md:w-[15vw] bg-[#7A3E2C] hover:bg-[#6c3827] text-white px-6 py-2.5 rounded-md transition-all text-[15px] font-medium font-secondary"
                         >
                             send reset email
                         </button>
