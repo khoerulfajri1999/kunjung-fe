@@ -11,7 +11,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export default function ProductSection() {
   return (
-    <section className="max-w-9xl mx-auto px-6 md:px-10 pb-12 pt-12">
+    <section className="max-w-9xl mx-auto px-6 md:px-10 pb-12 lg:pt-12">
       <h2 className="text-center text-[33px] md:text-[40px] font-semibold mb-12 font-primary">
         You may also like
       </h2>
@@ -42,7 +42,7 @@ export default function ProductSection() {
             <SwiperSlide key={villa.id}>
               <Link
                 href={`/houses/villa/${villa.id}`}
-                className="flex flex-col cursor-pointer hover:scale-[1.02] transition-transform duration-300 block"
+                className=" flex-col cursor-pointer hover:scale-[1.02] transition-transform duration-300 block"
               >
                 {/* Image */}
                 <div className="w-full h-64 relative mb-4">
@@ -65,7 +65,7 @@ export default function ProductSection() {
                 </div>
 
                 {/* Title */}
-                <h3 className="text-3xl font-semibold text-gray-900 mb-2">
+                <h3 className="text-3xl lg:font-semibold text-gray-900 mb-2">
                   {villa.name}
                 </h3>
 

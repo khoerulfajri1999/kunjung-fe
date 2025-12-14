@@ -27,10 +27,10 @@ const founderData = {
 
 export default function FounderStory() {
     return (
-        <section className="w-full py-24 bg-[#FCFBF7] text-[#222] font-primary">
-            <div className="grid grid-cols-2 gap-16 items-start">
+        <section className="w-full md:py-24 bg-[#FCFBF7] text-[#222] font-primary">
+            <div className="lg:grid lg:grid-cols-2 gap-16 items-start">
                 {/* Gambar kiri */}
-                <div className="w-full h-[600px] relative bg-gray-200">
+                <div className="w-full h-[430px] lg:h-[600px] relative bg-gray-200">
                     <Image
                         src={founderData.image}
                         alt={founderData.alt}
@@ -40,16 +40,16 @@ export default function FounderStory() {
                 </div>
 
                 {/* Konten kanan */}
-                <div className="flex flex-col justify-between h-[600px]">
+                <div className="flex flex-col justify-between lg:h-[600px]">
                     {/* Judul di atas */}
-                    <h2 className="text-5xl text-[#2b2b2b] font-primary">
+                    <h2 className="text-5xl mt-7 lg:mt-0 pe-20 lg:pe-0 text-[#2b2b2b] font-primary">
                         {founderData.title}
                     </h2>
 
                     {/* Paragraf di bawah */}
                     <div className="space-y-6">
                         {founderData.paragraphs.map((text, index) => (
-                            <p key={index} className="text-[20px] leading-relaxed font-secondary">
+                            <p key={index} className=" lg:text-[20px] mt-10 lg:mt-0 leading-relaxed font-secondary">
                                 {text}
                             </p>
                         ))}

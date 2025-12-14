@@ -15,7 +15,7 @@ export default function Footer() {
         <footer className="bg-[#7A3E2C] text-[#F5E9E2]">
             <div className="max-w-9xl mx-auto px-6 sm:px-10 pt-10 pb-8 flex flex-col min-h-[470px] sm:min-h-[520px] lg:min-h-[600px] font-primary">
                 {/* TOP MENU */}
-                <nav className="flex flex-wrap gap-2 text-[30px] sm:text-[36px] lg:text-[40px] max-w-md sm:max-w-3xl leading-tight font-light mb-6 lg:mb-10">
+                <nav className="flex flex-wrap gap-2 text-[25px] sm:text-[36px] lg:text-[40px] max-w-md sm:max-w-3xl leading-tight font-light mb-6 lg:mb-10">
                     <Link href="/" className={linkClass("/")}>
                         home
                     </Link>

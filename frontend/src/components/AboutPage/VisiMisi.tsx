@@ -18,16 +18,17 @@ const sections = [
 export default function VisiMisi() {
     return (
         <main className="text-[#222] font-serif">
+            <hr className="md:hodden my-8 border-t border-gray-300" />
             {sections.map((section, index) => (
-                <section key={index} className="py-16">
-                    <div className="grid md:grid-cols-2 gap-12 items-start">
-                        <div className="max-w-xl sticky top-24 self-start">
+                <section key={index} className="md:py-16">
+                    <div className="md:grid md:grid-cols-2 gap-12 items-start">
+                        <div className="max-w-xl md:sticky mt-10 md:mt-0 top-24 self-start">
                             <h2 className="text-[32px] font-medium leading-relaxed font-primary">
                                 {section.title}
                             </h2>
                         </div>
 
-                        <div className="space-y-6 text-[22px] leading-relaxed whitespace-pre-line font-secondary">
+                        <div className="space-y-6 md:text-[22px] mt-3 leading-relaxed whitespace-pre-line font-secondary">
                             <p>{section.content}</p>
                             <Image
                                 src={section.image}

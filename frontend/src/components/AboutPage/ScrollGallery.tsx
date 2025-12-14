@@ -35,12 +35,12 @@ export default function ScrollGallery() {
     return (
         <div
             ref={containerRef}
-            className="flex overflow-x-hidden scroll-smooth snap-x snap-mandatory w-full h-[500px] mt-10"
+            className="flex overflow-x-hidden scroll-smooth snap-x snap-mandatory w-full md:h-[500px] mt-10"
         >
             {images.map((src, i) => (
                 <div
                     key={i}
-                    className="flex-shrink-0 w-[60%] h-full mx-2 snap-center"
+                    className="flex-shrink-0 w-[60%] h-68 md:h-full mx-2 snap-center"
                 >
                     <Image
                         src={src}
