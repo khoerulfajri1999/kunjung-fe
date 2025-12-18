@@ -3,68 +3,108 @@
 import Image from "next/image";
 import Link from "next/link";
 import { villas } from "../../app/data/villas";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/navigation";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export default function ProductVillaSection() {
-    return (
-        <section className="mb-20">
-            <h2 className="text-center text-[40px] font-semibold mb-12 font-primary">
-                You may also like
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 font-secondary">
-                {villas.slice(0, 4).map((villa) => (
-                    <Link
-                        href={`/houses/villa/${villa.id}`}
-                        key={villa.id}
-                        className="flex flex-col cursor-pointer hover:scale-[1.02] transition-transform"
-                    >
-                        {/* Image */}
-                        <div className="w-full h-64 relative">
-                            <Image
-                                src={villa.image}
-                                alt={villa.name}
-                                fill
-                                className="object-cover rounded-sm"
-                            />
-                        </div>
+  return (
+    <section className="max-w-9xl pb-12 lg:pt-12">
+      <h2 className="text-center text-[33px] md:text-[40px] font-semibold mb-12 font-primary">
+        You may also like
+      </h2>
 
-                        {/* Location */}
-                        <p className="mt-3 text-sm text-gray-500">({villa.location})</p>
+      {/* Swiper Carousel */}
+      <div className="relative">
+        <Swiper
+          modules={[Navigation]}
+          spaceBetween={24}
+          slidesPerView={1.2} // Mobile: 1 card + sedikit peek berikutnya
+          centeredSlides={false}
+          navigation={{
+            nextEl: ".custom-next-product",
+            prevEl: ".custom-prev-product",
+          }}
+          breakpoints={{
+            768: {
+              slidesPerView: 2,
+              spaceBetween: 24,
+            },
+            1024: {
+              slidesPerView: 4,
+              spaceBetween: 24,
+            },
+          }}
+          className="pb-8"
+        >
+          {villas.slice(0, 8).map((villa) => (
+            <SwiperSlide key={villa.id}>
+              <Link
+                href={`/houses/villa/${villa.id}`}
+                className="flex flex-col cursor-pointer hover:scale-[1.02] transition-transform duration-300 block"
+              >
+                {/* Image */}
+                <div className="w-full h-64 relative mb-4">
+                  <Image
+                    src={villa.image}
+                    alt={villa.name}
+                    fill
+                    className="object-cover rounded-sm"
+                  />
+                </div>
 
-                        {/* Details */}
-                        <div className="flex space-x-4 text-sm text-gray-800 font-bold mt-1">
-                            <span>{villa.guests} Guests</span>
-                            <span>{villa.bedrooms} Bedrooms</span>
-                            <span>{villa.bathrooms} Bathrooms</span>
-                        </div>
+                {/* Location */}
+                <p className="text-sm text-gray-500 mb-1">({villa.location})</p>
 
-                        {/* Title */}
-                        <h3 className="mt-3 text-3xl font-semibold text-gray-900">
-                            {villa.name}
-                        </h3>
+                {/* Details */}
+                <div className="flex space-x-4 text-sm text-gray-800 font-bold mb-2">
+                  <span>{villa.guests} Guests</span>
+                  <span>{villa.bedrooms} Bedrooms</span>
+                  <span>{villa.bathrooms} Bathrooms</span>
+                </div>
 
-                        {/* Description */}
-                        <p className="mt-2 text-gray-600 text-base line-clamp-3">
-                            {villa.description}
-                        </p>
+                {/* Title */}
+                <h3 className="text-3xl font-semibold text-gray-900 mb-2">
+                  {villa.name}
+                </h3>
 
-                        {/* Price */}
-                        <div className="flex justify-between mt-6 text-base text-gray-800">
-                            <p>
-                                <span className="font-medium">Weekends</span>
-                                <br />
-                                From{" "}
-                                <span className="font-bold">{villa.weekendPrice}</span>
-                            </p>
-                            <p>
-                                <span className="font-medium">Weekdays</span>
-                                <br />
-                                From{" "}
-                                <span className="font-bold">{villa.weekdayPrice}</span>
-                            </p>
-                        </div>
-                    </Link>
-                ))}
-            </div>
-        </section>
-    );
+                {/* Description */}
+                <p className="text-gray-600 text-base line-clamp-3 mb-4">
+                  {villa.description}
+                </p>
+
+                {/* Price */}
+                <div className="flex justify-between text-base text-gray-800">
+                  <div>
+                    <p className="font-medium">Weekends</p>
+                    <p>
+                      From <span className="font-bold">{villa.weekendPrice}</span>
+                    </p>
+                  </div>
+                  <div className="text-right">
+                    <p className="font-medium">Weekdays</p>
+                    <p>
+                      From <span className="font-bold">{villa.weekdayPrice}</span>
+                    </p>
+                  </div>
+                </div>
+              </Link>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+
+        {/* Custom Navigation Arrows - hanya muncul di layar besar (lg dan atas) */}
+        <div className="hidden lg:flex justify-center gap-6 mt-8">
+          <button className="custom-prev-product w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center hover:bg-gray-100 transition">
+            <ChevronLeft className="w-6 h-6 text-gray-800" />
+          </button>
+          <button className="custom-next-product w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center hover:bg-gray-100 transition">
+            <ChevronRight className="w-6 h-6 text-gray-800" />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
 }

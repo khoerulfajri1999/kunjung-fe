@@ -8,7 +8,7 @@ export default function page() {
       <div className="max-w-9xl mx-auto px-10">
         <hr className="border-t-[2px] border-gray-300 my-8" />
       </div>
-      <div className="max-w-9xl mx-auto px-10 mt-5">
+      <div className="max-w-9xl mx-auto px-6 mt-5">
         <ProductVillaSection/>
       </div>
     </div>
