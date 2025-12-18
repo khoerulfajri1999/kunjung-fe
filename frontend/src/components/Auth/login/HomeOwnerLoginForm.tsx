@@ -177,7 +177,7 @@ export default function HomeOwnerLoginForm() {
             <div className="flex flex-col">
                 <button
                     type="submit"
-                    className="w-full md:w-[15vw] bg-[#7A3E2C] hover:bg-[#6c3827] text-white py-2.5 rounded-md transition-all"
+                    className="w-full md:w-[15vw] bg-[#7A3E2C] hover:bg-[#6c3827] text-white py-2.5 h-13 rounded-2xl md:rounded-md transition-all"
                 >
                     Log in
                 </button>

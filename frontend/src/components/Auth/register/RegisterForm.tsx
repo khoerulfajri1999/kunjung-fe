@@ -161,7 +161,7 @@ export default function RegisterForm() {
             <div className="flex justify-start">
                 <button
                     type="submit"
-                    className="w-full md:w-[200px] bg-[#7A3E2C] hover:bg-[#6c3827] text-white py-2.5 rounded-md transition-all"
+                    className="w-full md:w-[200px] bg-[#7A3E2C] hover:bg-[#6c3827] text-white py-2.5 h-13 rounded-2xl md:rounded-md transition-all"
                 >
                     Register
                 </button>

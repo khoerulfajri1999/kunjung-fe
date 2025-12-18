@@ -109,7 +109,7 @@ export default function ForgotPassword({ role }: ForgotPasswordFormProps) {
                     <div className="flex justify-start">
                         <button
                             type="submit"
-                            className="w-full md:w-[15vw] bg-[#7A3E2C] hover:bg-[#6c3827] text-white px-6 py-2.5 rounded-md transition-all text-[15px] font-medium font-secondary"
+                            className="w-full md:w-[15vw] bg-[#7A3E2C] hover:bg-[#6c3827] text-white px-6 py-2.5 h-13 rounded-2xl md:rounded-md transition-all text-[15px] font-medium font-secondary"
                         >
                             send reset email
                         </button>

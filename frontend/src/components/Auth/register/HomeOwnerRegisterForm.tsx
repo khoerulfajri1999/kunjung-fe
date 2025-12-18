@@ -191,7 +191,7 @@ export default function HomeOwnerRegisterForm() {
                     <div className="flex justify-start">
                         <button
                             type="submit"
-                            className="bg-[#7A3E2C] w-full md:w-[15vw] hover:bg-[#6c3827] text-white px-15 py-2.5 rounded-md transition-all text-[15px] font-medium"
+                            className="bg-[#7A3E2C] w-full md:w-[15vw] hover:bg-[#6c3827] text-white px-15 py-2.5 h-13 rounded-2xl md:rounded-md transition-all text-[15px] font-medium"
                         >
                             submit listing
                         </button>

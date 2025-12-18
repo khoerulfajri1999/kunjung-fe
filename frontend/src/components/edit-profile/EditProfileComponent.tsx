@@ -59,12 +59,13 @@ export default function EditProfileComponent() {
             {/* ✅ Pesan sukses muncul setelah reload */}
             {showSuccess && (
                 <div className="text-center mb-6">
-                    <h2 className="text-2xl font-semibold text-gray-800">Success</h2>
+                    <h2 className="text-3xl md:text-2xl font-medium md:font-semibold text-gray-800">Success</h2>
                     <p className="text-gray-700 mt-1">
                         Account updated successfully
                     </p>
                     <div className="flex justify-center mt-3">
-                        <Check size={28} className="text-[#7A3E2C]" />
+                        <Check size={48} className="text-[#7A3E2C]" />
+
                     </div>
                 </div>
             )}
@@ -75,68 +76,96 @@ export default function EditProfileComponent() {
                 className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl"
             >
                 {/* First Name */}
-                <div className="flex flex-col">
-                    <label className="text-sm font-medium text-gray-800 mb-1">
-                        First name<span className="text-red-500">*</span>
-                    </label>
-                    <input
-                        type="text"
-                        value={firstName}
-                        onChange={(e) => setFirstName(e.target.value)}
-                        placeholder="John"
-                        className="border border-gray-400 rounded-md px-4 py-2 bg-transparent focus:outline-none focus:ring-1 focus:ring-gray-400"
-                        required
-                    />
+                <div className="relative">
+                <input
+                    type="text"
+                    id="first-name"
+                    value={firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
+                    placeholder=" "
+                    required
+                    className="peer w-full h-[56px] rounded-2xl border border-black bg-[#FAF8F3] px-5 text-[16px] outline-none"
+                />
+                <label
+                    htmlFor="first-name"
+                    className="absolute left-5 top-1/2 -translate-y-1/2 text-[16px] text-gray-400 bg-[#FAF8F3] px-2 transition-all duration-200
+                    peer-focus:top-0 peer-focus:text-[12px] peer-focus:text-black peer-focus:-translate-y-1/2
+                    peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-[16px] peer-placeholder-shown:text-gray-400
+                    peer-not-placeholder-shown:top-0 peer-not-placeholder-shown:text-[12px] peer-not-placeholder-shown:text-black"
+                >
+                    First name<span className="">*</span>
+                </label>
                 </div>
 
                 {/* Last Name */}
-                <div className="flex flex-col">
-                    <label className="text-sm font-medium text-gray-800 mb-1">
-                        Last name
-                    </label>
-                    <input
-                        type="text"
-                        value={lastName}
-                        onChange={(e) => setLastName(e.target.value)}
-                        placeholder="Doe"
-                        className="border border-gray-400 rounded-md px-4 py-2 bg-transparent focus:outline-none focus:ring-1 focus:ring-gray-400"
-                    />
+                <div className="relative">
+                <input
+                    type="text"
+                    id="last-name"
+                    value={lastName}
+                    onChange={(e) => setLastName(e.target.value)}
+                    placeholder=" "
+                    className="peer w-full h-[56px] rounded-2xl border border-black bg-[#FAF8F3] px-5 text-[16px] outline-none"
+                />
+                <label
+                    htmlFor="last-name"
+                    className="absolute left-5 top-1/2 -translate-y-1/2 text-[16px] text-gray-400 bg-[#FAF8F3] px-2 transition-all duration-200
+                    peer-focus:top-0 peer-focus:text-[12px] peer-focus:text-black peer-focus:-translate-y-1/2
+                    peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-[16px] peer-placeholder-shown:text-gray-400
+                    peer-not-placeholder-shown:top-0 peer-not-placeholder-shown:text-[12px] peer-not-placeholder-shown:text-black"
+                >
+                    Last name
+                </label>
                 </div>
 
                 {/* Email */}
-                <div className="flex flex-col">
-                    <label className="text-sm font-medium text-gray-800 mb-1">
-                        Email<span className="text-red-500">*</span>
-                    </label>
-                    <input
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="john.doe@gmail.com"
-                        className="border border-gray-400 rounded-md px-4 py-2 bg-transparent focus:outline-none focus:ring-1 focus:ring-gray-400"
-                        required
-                    />
+                <div className="relative">
+                <input
+                    type="email"
+                    id="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder=" "
+                    required
+                    className="peer w-full h-[56px] rounded-2xl border border-black bg-[#FAF8F3] px-5 text-[16px] outline-none"
+                />
+                <label
+                    htmlFor="email"
+                    className="absolute left-5 top-1/2 -translate-y-1/2 text-[16px] text-gray-400 bg-[#FAF8F3] px-2 transition-all duration-200
+                    peer-focus:top-0 peer-focus:text-[12px] peer-focus:text-black peer-focus:-translate-y-1/2
+                    peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-[16px] peer-placeholder-shown:text-gray-400
+                    peer-not-placeholder-shown:top-0 peer-not-placeholder-shown:text-[12px] peer-not-placeholder-shown:text-black"
+                >
+                    Email<span className="">*</span>
+                </label>
                 </div>
 
                 {/* Phone Number */}
-                <div className="flex flex-col">
-                    <label className="text-sm font-medium text-gray-800 mb-1">
-                        Phone Number
-                    </label>
-                    <input
-                        type="tel"
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="Phone Number"
-                        className="border border-gray-400 rounded-md px-4 py-2 bg-transparent focus:outline-none focus:ring-1 focus:ring-gray-400"
-                    />
+                <div className="relative">
+                <input
+                    type="tel"
+                    id="phone"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder=" "
+                    className="peer w-full h-[56px] rounded-2xl border border-black bg-[#FAF8F3] px-5 text-[16px] outline-none"
+                />
+                <label
+                    htmlFor="phone"
+                    className="absolute left-5 top-1/2 -translate-y-1/2 text-[16px] text-gray-400 bg-[#FAF8F3] px-2 transition-all duration-200
+                    peer-focus:top-0 peer-focus:text-[12px] peer-focus:text-black peer-focus:-translate-y-1/2
+                    peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-[16px] peer-placeholder-shown:text-gray-400
+                    peer-not-placeholder-shown:top-0 peer-not-placeholder-shown:text-[12px] peer-not-placeholder-shown:text-black"
+                >
+                    Phone Number
+                </label>
                 </div>
 
                 {/* Update Button */}
                 <div className="col-span-1 md:col-span-2 mt-6">
                     <button
                         type="submit"
-                        className="px-15 py-2 bg-[#7A3E2C] hover:bg-[#6c3827] text-white rounded-md transition-all"
+                        className="w-full md:w-[200px] px-15 py-2 bg-[#7A3E2C] hover:bg-[#6c3827] text-white h-13 rounded-2xl md:rounded-md transition-all"
                     >
                         Update
                     </button>
