@@ -126,7 +126,7 @@ export default function Navbar() {
                         {/* USER / AVATAR */}
                         <button
                             onClick={() => setOpenMenu(!openMenu)}
-                            className={`relative p-1 rounded-full transition flex items-center justify-center w-8 h-8 lg:w-9 lg:h-9 ${user ? "bg-[#2D2A29]" : "hover:bg-gray-100"
+                            className={`cursor-pointer relative p-1 rounded-full transition flex items-center justify-center w-8 h-8 lg:w-9 lg:h-9 ${user ? "bg-[#2D2A29]" : "hover:bg-gray-100"
                                 }`}
                         >
                             {user ? (
@@ -143,7 +143,7 @@ export default function Navbar() {
 
                         {/* DROPDOWN */}
                         {openMenu && (
-                            <div className="absolute p-2 right-0 top-10 lg:top-12 w-70 bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden animate-fadeIn">
+                            <div className="absolute p-2 -right-4 md:right-0 top-10 lg:top-12 w-70 bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden animate-fadeIn">
                                 {user ? (
                                     <>
                                         <Link
@@ -187,7 +187,7 @@ export default function Navbar() {
                         {/* ======= HAMBURGER (2 GARIS) ======= */}
                         <button
                             onClick={() => setOpenFullMenu(true)}
-                            className="flex flex-col justify-center items-center space-y-2 group"
+                            className="cursor-pointer flex flex-col justify-center items-center space-y-2 group"
                             aria-label="Open navigation menu"
                         >
                             <span
@@ -220,7 +220,7 @@ export default function Navbar() {
                         {/* X BUTTON */}
                         <button
                             onClick={handleCloseMenu}
-                            className="absolute top-3 right-4 sm:top-4 sm:right-6 lg:top-2 lg:right-10 text-white text-4xl sm:text-5xl lg:text-7xl"
+                            className="cursor-pointer absolute top-3 right-4 sm:top-4 sm:right-6 lg:top-2 lg:right-10 text-white text-4xl sm:text-5xl lg:text-7xl"
                             aria-label="Close navigation menu"
                         >
                             ✕

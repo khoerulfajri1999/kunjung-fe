@@ -302,42 +302,105 @@ export default function SearchBar() {
                             ))}
                         </ul>
                     </nav>
-                    {/* Where */}
-                   <div
-                        className={`mt-5 px-6 py-5 border border-gray-300  rounded-2xl mx-5 
-                            cursor-pointer
-                            ${showWhere ? "h-90" : "h-auto"}
-                            overflow-hidden flex flex-col
-                        `}
-                        onClick={() => {
-                            setShowWhere(!showWhere);
-                            setShowWhen(false);
-                            setShowGuests(false);
-                            setShowCheckIn(false);
-                        }}
-                        >
-                        {/* Header */}
-                        <div className="flex justify-between">
-                            <p className="text-2xl font-medium text-gray-700">Where?</p>
-                            <p className="text-lg font-medium text-gray-900">
-                            {destination || "Add destination"}
-                            </p>
-                        </div>
-
-                        {/* Garis */}
-                        {showWhere && (
-                            <div className="mt-3 w-full h-px bg-gray-300" />
-                        )}
-
-                        {/* Konten bawah */}
-                        {showWhere && (
-                            <div className="mt-auto pt-3">
-                            <p className="text-sm text-gray-500 italic">
-                                more destination coming soon
-                            </p>
-                            </div>
-                        )}
+                   {/* WHERE */}
+                    <div
+                    className={`
+                        mt-5 px-6 py-5 mx-5
+                        border border-gray-300 rounded-2xl
+                        cursor-pointer transition-all duration-300
+                        flex flex-col
+                        overflow-hidden
+                        ${showWhere ? "h-90" : "h-auto"}
+                    `}
+                    onClick={() => {
+                        setShowWhere(!showWhere);
+                        setShowWhen(false);
+                        setShowGuests(false);
+                        setShowCheckIn(false);
+                    }}
+                    >
+                    {/* HEADER */}
+                    <div className="flex justify-between items-center shrink-0">
+                        <p className="text-2xl font-medium text-gray-700">Where?</p>
+                        <p className="text-lg font-medium text-gray-900">
+                        {destination || "Add destination"}
+                        </p>
                     </div>
+
+                    {/* GARIS */}
+                    {showWhere && (
+                        <div className="mt-3 w-full h-px bg-gray-300 shrink-0" />
+                    )}
+
+                    {/* DROPDOWN (INSIDE CARD) */}
+                    {showWhere && (
+                    <div className="
+                            mt-3 flex-1
+                            bg-[#FCFBF7]
+                            rounded-xl border border-gray-200
+                            overflow-y-auto
+                        "
+                        onClick={(e) => e.stopPropagation()}
+                        >
+                        {[
+                            { city: "Bandung", region: "West Java, Indonesia" },
+                            { city: "Jakarta", region: "DKI Jakarta, Indonesia" },
+                            { city: "Yogyakarta", region: "DI Yogyakarta, Indonesia" },
+                            { city: "Bali", region: "Indonesia" },
+                            { city: "Surabaya", region: "East Java, Indonesia" },
+                            { city: "Malang", region: "East Java, Indonesia" },
+                        ].map((item) => (
+                            <div
+                            key={item.city}
+                            onClick={() => {
+                                setDestination(item.city);
+                                setShowWhere(false);
+                            }}
+                            className="flex items-center gap-4 p-4
+                                hover:bg-gray-100 cursor-pointer
+                            "
+                            >
+                            <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-gray-200">
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                strokeWidth={2}
+                                stroke="currentColor"
+                                className="w-6 h-6 text-gray-700"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="M12 21c0 0 6-6.75 6-11.25A6 6 0 0 0 6 9.75C6 14.25 12 21 12 21z"
+                                />
+                                <circle cx="12" cy="9.75" r="2.25" />
+                            </svg>
+                        
+                            </div>
+                            <div>
+                                <p className="text-[16px] font-medium text-gray-800">
+                                {item.city}
+                                </p>
+                                <p className="text-[14px] text-gray-500">
+                                {item.region}
+                                </p>
+                            </div>
+                        </div>
+                        ))}
+                        </div>
+                    )}
+
+                    {/* FOOTER */}
+                    {showWhere && (
+                        <div className="pt-3 shrink-0">
+                        <p className="text-sm text-gray-500 italic">
+                            more destination coming soon
+                        </p>
+                        </div>
+                    )}
+                    </div>
+
 
                     {/* When */}
                     <div
@@ -435,7 +498,7 @@ export default function SearchBar() {
             </div>
             {/* Dropdown Where */}
             {showWhere && (
-                <div className="md:absolute fixed m-4 mt-9 md:m-0 md:left-3 md:mt-2 w-[400px] top-32 md:top-18 bg-[#FCFBF7] rounded-2xl shadow-lg border border-gray-200 p-0 md:p-4 z-50 font-secondary">
+                <div className="hidden md:block md:absolute fixed m-4 mt-9 md:m-0 md:left-3 md:mt-2 w-[400px] top-32 md:top-18 bg-[#FCFBF7] rounded-2xl shadow-lg border border-gray-200 p-0 md:p-4 z-50 font-secondary">
                     <div
                         onClick={() => {
                             setDestination("Bandung");
@@ -480,7 +543,7 @@ export default function SearchBar() {
                 ranges={dateRange}
                 onChange={handleDateChange}
                 rangeColors={["#7A3E2C"]}
-                months={isMobile ? 1 : 2}                 // ✅ mobile 1
+                months={isMobile ? 1 : 2}                 
                 direction={isMobile ? "vertical" : "horizontal"}
                 moveRangeOnFirstSelection={false}
                 editableDateInputs={true}
