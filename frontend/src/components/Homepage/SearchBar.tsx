@@ -6,14 +6,23 @@ import { DateRange, Range } from "react-date-range";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function SearchBar() {
     const [showWhere, setShowWhere] = useState(false);
+    const [showWhen, setShowWhen] = useState(false);
     const [showCheckIn, setShowCheckIn] = useState(false);
     const [showCheckOut, setShowCheckOut] = useState(false);
     const [showGuests, setShowGuests] = useState(false);
+    const [showMobileSearch, setShowMobileSearch] = useState(false);
+    const pathname = usePathname();
 
     const [destination, setDestination] = useState("");
+    const menus = [
+        { name: "stays", href: "/" },
+        { name: "events", href: "/events" },
+        { name: "shoots", href: "/shoots" },
+    ];
 
     // guests detail
     const [adults, setAdults] = useState(0);
@@ -95,6 +104,7 @@ export default function SearchBar() {
         if (showCheckOut) {
             setCheckOutDate(end);
             setShowCheckOut(false);
+            setShowWhen(false);
             return;
         }
     };
@@ -135,9 +145,13 @@ export default function SearchBar() {
         </div>
     );
 
+    const isMobile = typeof window !== "undefined" &&
+                    window.matchMedia("(max-width: 767px)").matches;
+
     return (
         <div className="max-w-5xl mx-auto px-6 md:px-4 mt-4 relative" ref={dropdownRef}>
-            <div className="flex items-center justify-center bg-[#FCFBF7] rounded-2xl shadow-lg border border-gray-200 overflow-hidden h-[70px] font-secondary">
+            <div className="hidden md:flex items-center justify-center bg-[#FCFBF7] rounded-2xl shadow-lg border border-gray-200 overflow-hidden h-[70px] font-secondary">
+                {/* versi desktop */}
                 {/* Where */}
                 <div
                     className={`hidden md:block flex-1 px-6 py-3 cursor-pointer transition rounded-xl ${showWhere ? "bg-gray-200" : "hover:bg-gray-200/60"
@@ -218,18 +232,218 @@ export default function SearchBar() {
                     </button>
                 </Link>
             </div>
+            
+            {/* mobile */}
+            <div className="md:hidden">
 
+                {/* Button Search */}
+                <button 
+                    onClick={() => setShowMobileSearch(true)}
+                    className="md:bg-[#7A3E2C] text-gray-500 cursor-pointer md:text-white border border-gray-300  w-full h-15 md:w-[50px] md:h-[50px] rounded-2xl  flex items-center justify-between px-14 md:px-0 md:justify-center hover:bg-gray-100 md:hover:bg-[#5c2e20] transition">
+                        <span className=" md:hidden text-[16px] font-medium text-gray-300">Start your search</span>
+                        <FiSearch size={22} />
+                </button>
+            
+                {showMobileSearch && (
+                 <div className="fixed inset-0 z-50 flex flex-col bg-[#FCFBF7] min-h-screen">
+                    {/* Header */}
+                    
+                    <div className="flex items-center justify-between p-4 ">
+                    <button onClick={() => setShowMobileSearch(false)} className="cursor-pointer ">
+                        <svg
+                        className="w-7 h-7 text-gray-800 hover:text-gray-500"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        >
+                        <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M15 18l-6-6 6-6"
+                        />
+                        </svg>
+                    </button>
+                    <button
+                        onClick={() => {
+                        setDestination("");
+                        setCheckInDate(null);
+                        setCheckOutDate(null);
+                        setAdults(0);
+                        setChildren(0);
+                        setInfants(0);
+                        setShowWhere(false);
+                        setShowWhen(false);
+                        setShowGuests(false);
+                        setShowCheckIn(false);
+                        }}
+                        className="text-[#7A3E2C] font-medium text-base cursor-pointer hover:text-[#ca8d7b]"
+                    >
+                        <svg className="w-7 h-7 text-gray-800 hover:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                    </div>
+                    <nav className="mt-7 absolute left-1/2 -translate-x-1/2  lg:hidden">
+                        <ul className="flex space-x-10 text-[16px]">
+                            {menus.map((menu) => (
+                                <li key={menu.name}>
+                                    <Link
+                                        href={menu.href}
+                                        className={`decoration-2 underline-offset-4 ${pathname === menu.href ||
+                                            (pathname.includes(menu.href) && menu.href !== "/")
+                                            ? "text-black underline"
+                                            : "text-[#808080] hover:underline"
+                                            }`}
+                                    >
+                                        {menu.name}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+                    {/* Where */}
+                   <div
+                        className={`mt-5 px-6 py-5 border border-gray-300  rounded-2xl mx-5 
+                            cursor-pointer
+                            ${showWhere ? "h-90" : "h-auto"}
+                            overflow-hidden flex flex-col
+                        `}
+                        onClick={() => {
+                            setShowWhere(!showWhere);
+                            setShowWhen(false);
+                            setShowGuests(false);
+                            setShowCheckIn(false);
+                        }}
+                        >
+                        {/* Header */}
+                        <div className="flex justify-between">
+                            <p className="text-2xl font-medium text-gray-700">Where?</p>
+                            <p className="text-lg font-medium text-gray-900">
+                            {destination || "Add destination"}
+                            </p>
+                        </div>
+
+                        {/* Garis */}
+                        {showWhere && (
+                            <div className="mt-3 w-full h-px bg-gray-300" />
+                        )}
+
+                        {/* Konten bawah */}
+                        {showWhere && (
+                            <div className="mt-auto pt-3">
+                            <p className="text-sm text-gray-500 italic">
+                                more destination coming soon
+                            </p>
+                            </div>
+                        )}
+                    </div>
+
+                    {/* When */}
+                    <div
+                        className={`mt-3 px-6 py-5 border border-gray-300  rounded-2xl mx-5
+                            cursor-pointer transition-all duration-300
+                            ${showWhen ? "h-130" : "h-auto"}
+                            overflow-hidden flex flex-col
+                        `}
+                        onClick={() => {
+                            setShowCheckIn(!showCheckIn);
+                            setShowWhen(!showWhen);
+                            setShowWhere(false);
+                            setShowGuests(false);
+                        }}
+                        >
+                        {/* Header */}
+                        <div className="flex justify-between">
+                            <p className="text-2xl font-medium text-gray-700">When?</p>
+                            <p className="text-lg font-medium text-gray-900">
+                            {checkInDate && checkOutDate
+                                ? `${formatLabelDate(checkInDate)} – ${formatLabelDate(checkOutDate)}`
+                                : "Add dates"}
+                            </p>
+                        </div>
+
+                        {/* Garis */}
+                        {showCheckIn && (
+                            <div className="mt-3 w-full h-px bg-gray-300" />
+                        )}
+
+                        {/* Konten bawah */}
+                        {showCheckIn && (
+                            <div className="mt-auto pt-3">
+                            <p className="text-sm text-gray-500 italic">
+                                select your dates
+                            </p>
+                            {/* nanti bisa ganti DatePicker */}
+                            </div>
+                        )}
+                    </div>
+
+
+                    {/* Who */}
+                    <div
+                    className={`mt-3 px-6 py-5 border  border-gray-300 rounded-2xl mx-5 
+                        cursor-pointer
+                        ${showGuests ? "h-110" : "h-auto"}
+                        overflow-hidden flex flex-col
+                    `}
+                    onClick={() => {
+                        setShowGuests(!showGuests);
+                        setShowWhere(false);
+                        setShowWhen(false);
+                        setShowCheckIn(false);
+                    }}
+                    >
+                    {/* Header */}
+                    <div className="flex justify-between">
+                        <p className="text-2xl font-medium text-gray-700">Who?</p>
+                        <p className="text-lg font-medium text-gray-900">
+                        {getGuestText()}
+                        </p>
+                    </div>
+
+                    {/* Garis */}
+                    {showGuests && (
+                        <div className="mt-3 w-full h-px bg-gray-300" />
+                    )}
+
+                    {/* Konten bawah */}
+                    {showGuests && (
+                        <div className="mt-auto pt-3">
+                        <p className="text-sm text-gray-500 italic">
+                            select number of guests
+                        </p>
+                        </div>
+                    )}
+                    </div>
+
+
+                    {/* Search Button */}
+                    <div className="mt-auto p-4">
+                        <Link href="/searchResult">
+                            <button
+                            onClick={() => setShowMobileSearch(false)}
+                            className="cursor-pointer w-full hover:bg-[#a55a43] bg-[#7A3E2C] text-white py-4 rounded-xl flex items-center justify-center gap-3 text-lg font-medium"
+                            >
+                            <FiSearch size={22} />
+                            Search
+                            </button>
+                        </Link>
+                    </div>
+                </div>
+                )}
+            </div>
             {/* Dropdown Where */}
             {showWhere && (
-                <div className="absolute left-3 mt-2 w-[400px] bg-[#FCFBF7] rounded-2xl shadow-lg border border-gray-200 p-4 z-50 font-secondary">
+                <div className="md:absolute fixed m-4 mt-9 md:m-0 md:left-3 md:mt-2 w-[400px] top-32 md:top-18 bg-[#FCFBF7] rounded-2xl shadow-lg border border-gray-200 p-0 md:p-4 z-50 font-secondary">
                     <div
                         onClick={() => {
                             setDestination("Bandung");
-                            setShowWhere(false);      // 🔹 tutup popup setelah pilih value
+                            setShowWhere(false);  
                         }}
-                        className="flex items-center gap-4 p-3 hover:bg-gray-100 rounded-xl cursor-pointer"
+                        className="flex items-center gap-4 p-1 md:p-3 hover:bg-gray-100 rounded-xl cursor-pointer"
                     >
-                        <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-gray-200">
+                        <div className="w-10 h-10 flex items-center justify-center rounded-lg md:bg-gray-200">
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 fill="none"
@@ -258,22 +472,26 @@ export default function SearchBar() {
 
             {/* Dropdown Date (check in & check out) */}
             {(showCheckIn || showCheckOut) && (
-                <div className="absolute left-1/2 -translate-x-1/2 mt-2 bg-[#FCFBF7] rounded-2xl shadow-lg border border-gray-200 p-4 z-50 font-secondary">
-                    <DateRange
-                        ranges={dateRange}
-                        onChange={handleDateChange}
-                        rangeColors={["#7A3E2C"]}
-                        months={2}
-                        direction="horizontal"
-                        moveRangeOnFirstSelection={false}
-                        editableDateInputs={true}
-                    />
-                </div>
+            <div className="md:absolute top-59 md:top-18 fixed left-1/2 -translate-x-1/2 mt-2
+                bg-[#FCFBF7] rounded-2xl shadow-lg border border-gray-200
+                p-4 z-50 font-secondary"
+            >
+                <DateRange
+                ranges={dateRange}
+                onChange={handleDateChange}
+                rangeColors={["#7A3E2C"]}
+                months={isMobile ? 1 : 2}                 // ✅ mobile 1
+                direction={isMobile ? "vertical" : "horizontal"}
+                moveRangeOnFirstSelection={false}
+                editableDateInputs={true}
+                />
+            </div>
             )}
+
 
             {/* Dropdown Guests */}
             {showGuests && (
-                <div className="absolute right-3 mt-2 w-[380px] bg-[#FCFBF7] rounded-2xl shadow-lg border border-gray-200 px-7 py-5 z-50 font-secondary">
+                <div className="md:absolute fixed top-80 right-14 md:top-18 md:right-3 mt-2 w-[380px] bg-[#FCFBF7] rounded-2xl shadow-lg border border-gray-200 px-7 py-5 z-50 font-secondary">
                     <GuestRow
                         title="Adults"
                         subtitle="Age 13 or above"
