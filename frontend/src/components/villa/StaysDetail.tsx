@@ -344,7 +344,7 @@ export default function StaysDetail({ villa, date, setDate }: DetailProps) {
 
               <Link href={`/houses/villa/${villa.id}/reserve`} className="block">
                 <Button className="w-full bg-[#7A3E2C] hover:bg-[#693424] text-white rounded-lg py-8">
-                  <span className="text-3xl font-secondary">Reservee</span>
+                  <span className="text-3xl font-secondary">Reserve</span>
                 </Button>
               </Link>
 
@@ -359,7 +359,7 @@ export default function StaysDetail({ villa, date, setDate }: DetailProps) {
                 bg-[#fcfbf7]
                 border-t border-[#E7E6E2]
                 shadow-[0_-8px_30px_rgba(0,0,0,0.12)]
-                transition-all duration-300 ease-in-out
+                
                 lg:hidden
                 overflow-hidden
                     ${openSheet ? "h-[92vh] rounded-t-3xl" : "h-[96px] rounded-t-2xl"}
@@ -374,12 +374,11 @@ export default function StaysDetail({ villa, date, setDate }: DetailProps) {
                 {!openSheet && (
                   <div className="flex items-center justify-between px-6 pb-4" onClick={() => setOpenSheet(true)}>
                     <div>
-                      <p className="text-sm font-secondary text-gray-500">from</p>
                       <p className="text-xl font-primary font-semibold text-black">{villa.weekdayPrice}</p>
-                      <p className="text-xs text-gray-400 italic">incl. all fees</p>
+                      <p className="text-md ">{checkIn && checkOut ? `${formatLabelDate(checkIn)} – ${formatLabelDate(checkOut)}` : ""}</p>
                     </div>
 
-                    <Button className="bg-[#7A3E2C] hover:bg-[#693424] text-white px-8 py-5 rounded-xl">
+                    <Button className="bg-[#7A3E2C] hover:bg-[#693424] text-white px-8 py-7 rounded-xl">
                       <span className="text-lg font-secondary">Reserve</span>
                     </Button>
                   </div>
@@ -459,7 +458,7 @@ export default function StaysDetail({ villa, date, setDate }: DetailProps) {
                     </button>
 
                     <Link href={`/houses/villa/${villa.id}/reserve`}>
-                      <Button className="bg-[#7A3E2C] hover:bg-[#693424] text-white px-10 py-5 rounded-xl">next</Button>
+                      <Button className="bg-[#7A3E2C] hover:bg-[#693424] text-white px-10 py-5 rounded-xl text-lg">next</Button>
                     </Link>
                   </div>
                 </div>
@@ -488,7 +487,7 @@ export default function StaysDetail({ villa, date, setDate }: DetailProps) {
                 ]}
                 onChange={handleDateChange}
                 rangeColors={[checkIn ? "#7A3E2C" : "transparent"]}
-                months={2}
+                months={isMobile ? 1 : 2}
                 direction="horizontal"
                 moveRangeOnFirstSelection={false}
                 editableDateInputs={false}
