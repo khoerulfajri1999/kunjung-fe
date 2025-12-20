@@ -284,7 +284,7 @@ export default function WeddingDetail({ villa, date, setDate }: DetailProps) {
                 <div className="md:hidden flex items-center justify-between mb-4">
                   <span className="font-medium text-lg">Select date</span>
                 </div>
-                <Calendar mode="single" selected={date} onSelect={setDate} numberOfMonths={isMobile ? 1 : 2} pagedNavigation className="w-full border border-gray-300 rounded-xl" />
+                <Calendar mode="single" selected={date} onSelect={setDate} numberOfMonths={isMobile ? 1 : 2} pagedNavigation className="w-full md:border-0  border border-gray-300 rounded-xl" />
               </div>
             </div>
 
