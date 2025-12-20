@@ -7,7 +7,7 @@ import Calendar from "react-date-range/dist/components/Calendar";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 type CategoryKey = "celebration" | "gathering" | "business" | null;
 
@@ -18,6 +18,10 @@ export default function EventSearchBar() {
   const [showDate, setShowDate] = useState(false);
   const [showEvent, setShowEvent] = useState(false);
   const [showMobileSearch, setShowMobileSearch] = useState(false);
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const isSearchOpen = searchParams.get("search") === "open";
   const pathname = usePathname();
   // region kosong dulu → "Select region"
   const [region, setRegion] = useState("");
@@ -150,19 +154,26 @@ export default function EventSearchBar() {
       <div className="md:hidden">
         {/* Button Search */}
         <button
-          onClick={() => setShowMobileSearch(true)}
+          onClick={() => {
+            router.push(`${pathname}?search=open`);
+          }}
           className="md:bg-[#7A3E2C] text-gray-500 cursor-pointer md:text-white border border-gray-300  w-full h-15 md:w-[50px] md:h-[50px] rounded-2xl  flex items-center justify-between px-14 md:px-0 md:justify-center hover:bg-gray-100 md:hover:bg-[#5c2e20] transition"
         >
           <span className=" md:hidden text-[16px] font-medium text-gray-300">Start your search</span>
           <FiSearch size={22} />
         </button>
 
-        {showMobileSearch && (
+        {isSearchOpen && (
           <div className="fixed inset-0 z-50 flex flex-col bg-[#FCFBF7] min-h-screen">
             {/* Header */}
 
             <div className="flex items-center justify-between p-4 ">
-              <button onClick={() => setShowMobileSearch(false)} className="cursor-pointer ">
+              <button
+                onClick={() => {
+                  router.push(pathname);
+                }}
+                className="cursor-pointer "
+              >
                 <svg className="w-7 h-7 text-gray-800 hover:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 18l-6-6 6-6" />
                 </svg>
@@ -184,7 +195,10 @@ export default function EventSearchBar() {
               <ul className="flex space-x-10 text-[16px]">
                 {menus.map((menu) => (
                   <li key={menu.name}>
-                    <Link href={menu.href} className={`decoration-2 underline-offset-4 ${pathname === menu.href || (pathname.includes(menu.href) && menu.href !== "/") ? "text-black underline" : "text-[#808080] hover:underline"}`}>
+                    <Link
+                      href={`${menu.href}?search=open`}
+                      className={`decoration-2 underline-offset-4 ${pathname === menu.href || (pathname.includes(menu.href) && menu.href !== "/") ? "text-black underline" : "text-[#808080] hover:underline"}`}
+                    >
                       {menu.name}
                     </Link>
                   </li>
@@ -206,7 +220,7 @@ export default function EventSearchBar() {
             >
               {/* HEADER */}
               <div className="flex justify-between items-center shrink-0">
-                <p className="text-2xl font-medium text-gray-700">Where?</p>
+                <p className={`${showWhere ? "text-3xl " : "text-2xl"} font-medium text-gray-700`}>{showWhere ? "Where?" : "Where"}</p>
                 <p className="text-lg font-medium text-gray-900">{region || "Add region"}</p>
               </div>
 
@@ -214,7 +228,7 @@ export default function EventSearchBar() {
               {showWhere && <div className="mt-3 w-full h-px bg-gray-300 shrink-0" />}
 
               {showWhere && (
-                <div className="mt-3 flex-1 bg-[#FCFBF7] rounded-xl border border-gray-200 overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+                <div className="mt-3 flex-1 bg-[#FCFBF7] rounded-xl  overflow-y-auto" onClick={(e) => e.stopPropagation()}>
                   {[
                     { city: "Bandung", region: "West Java, Indonesia" },
                     { city: "Jakarta", region: "DKI Jakarta, Indonesia" },
@@ -266,7 +280,7 @@ export default function EventSearchBar() {
             >
               {/* HEADER */}
               <div className="flex justify-between items-center shrink-0">
-                <p className="text-2xl font-medium text-gray-700">When?</p>
+                <p className={`${showWhen ? "text-3xl " : "text-2xl"} font-medium text-gray-700`}>{showWhen ? "When?" : "When"}</p>
                 <p className="text-lg font-medium text-gray-900">{selectedDate ? formatLabelDate(selectedDate) : "Add dates"}</p>
               </div>
 
@@ -350,7 +364,7 @@ export default function EventSearchBar() {
             >
               {/* HEADER */}
               <div className="flex justify-between items-center shrink-0">
-                <p className="text-2xl font-medium text-gray-700">Type of event?</p>
+                <p className={`${showEvent ? "text-3xl " : "text-2xl"} font-medium text-gray-700`}>{showEvent ? "Type of event?" : "Type of event"}</p>
                 <p className="text-lg font-medium text-gray-900">{eventType ? eventType : "Add event"}</p>
               </div>
 
@@ -361,7 +375,12 @@ export default function EventSearchBar() {
             {/* Search Button */}
             <div className="mt-auto p-4">
               <Link href="/searchResult">
-                <button onClick={() => setShowMobileSearch(false)} className="cursor-pointer w-full hover:bg-[#a55a43] bg-[#7A3E2C] text-white py-4 rounded-xl flex items-center justify-center gap-3 text-lg font-medium">
+                <button
+                  onClick={() => {
+                    router.push(pathname);
+                  }}
+                  className="cursor-pointer w-full hover:bg-[#a55a43] bg-[#7A3E2C] text-white py-4 rounded-xl flex items-center justify-center gap-3 text-lg font-medium"
+                >
                   <FiSearch size={22} />
                   Search
                 </button>
@@ -373,11 +392,11 @@ export default function EventSearchBar() {
 
       {/* === DROPDOWN TYPE OF EVENT (accordion per kategori) === */}
       {showEvent && (
-        <div className="md:absolute fixed top-80 right-20 md:top-17 md:right-3 mt-2 w-[360px] bg-[#FCFBF7] rounded-2xl shadow-[0_6px_25px_rgba(0,0,0,0.08)] border border-gray-200 py-4 z-50 font-secondary">
+        <div className="md:absolute fixed top-80 right-20 md:top-17 md:right-3 mt-2 w-[360px] bg-[#FCFBF7] rounded-2xl md:shadow-[0_6px_25px_rgba(0,0,0,0.08)] md:border md:border-gray-200 py-4 z-50 font-secondary">
           {eventCategories.map((cat, idxCat) => (
             <div key={cat.key}>
               {/* Header kategori */}
-              <button type="button" onClick={() => toggleCategory(cat.key)} className="w-full px-5 py-2 flex items-center justify-between">
+              <button type="button" onClick={() => toggleCategory(cat.key)} className="w-full px-1 md:px-5 py-2 flex items-center justify-between">
                 <span className="text-[16px] font-semibold text-gray-900">{cat.label}</span>
                 <span className="text-[18px] leading-none text-gray-800">{openCategory === cat.key ? "−" : "+"}</span>
               </button>
