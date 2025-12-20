@@ -52,69 +52,68 @@ export default function TestimoniVilla() {
     ]
 
     return (
-        <section className="">
-            {/* Header */}
-            <div className="flex justify-between items-center mb-10 font-secondary">
-                <div className="flex items-center space-x-3 text-[#4A3B2D]">
-                    <Star className="w-7 h-7 fill-current" />
-                    <span className="text-3xl font-semibold">4.9</span>
-                    <span className="text-gray-500 text-lg">876 Reviews</span>
-                </div>
-                <div className="flex items-center space-x-8">
-                    <button className="text-gray-500 text-lg hover:text-[#4A3B2D]">See All Reviews</button>
-                    <button className="text-[#A06A55] text-lg font-medium flex items-center space-x-2">
-                        <span className="underline">Add Review</span>
-                    </button>
-                </div>
-            </div>
+      <section className="">
+        {/* Header */}
+        <div className="flex justify-between items-center mb-10">
+          <div className="flex items-center space-x-3 text-[#4A3B2D]">
+            <Star className="w-6 h-6 md:w-7 md:h-7 fill-current" />
+            <span className="text-2xl md-text-3xl font-semibold">4.9</span>
+            <span className="text-gray-500 text-md md:text-lg">876 Reviews</span>
+          </div>
+          <div className="flex items-center space-x-8">
+            <button className="hidden md:block text-gray-500 text-lg hover:text-[#4A3B2D]">See All Reviews</button>
+            <button className="text-[#A06A55] text-md md:text-lg font-medium flex items-center space-x-2">
+              <span className="underline">Add Review</span>
+            </button>
+          </div>
+        </div>
 
-            {/* Swiper */}
-            <Swiper
-                modules={[Navigation]}
-                spaceBetween={24}
-                slidesPerView={1}
-                navigation={{
-                    nextEl: ".custom-next",
-                    prevEl: ".custom-prev",
-                }}
-                breakpoints={{
-                    768: { slidesPerView: 2 },
-                    1024: { slidesPerView: 3 },
-                }}
-                className="pb-8"
-            >
-                {reviews.map((review) => (
-                    <SwiperSlide key={review.id} className="h-full">
-                        <div className="border border-gray-300 p-6 h-full flex flex-col bg-white rounded-lg">
-                            <div className="flex justify-between items-start mb-3">
-                                <div>
-                                    <h3 className="font-semibold text-[#4A3B2D]">{review.name}</h3>
-                                    <p className="text-sm text-gray-500">{review.date}</p>
-                                </div>
-                                <span className="flex items-center space-x-1 gap-1 text-sm font-medium text-[#4A3B2D]">
-                                    <Star className="w-4 h-4 fill-current" /> {review.rating}
-                                </span>
-                            </div>
-                            <p className="text-gray-700 text-sm leading-relaxed mt-5 line-clamp-4">
-                                {review.text}
-                            </p>
-                            <button className="mt-auto pt-4 text-sm font-semibold underline text-start">
-                                Read More
-                            </button>
-                        </div>
-                    </SwiperSlide>
-                ))}
-            </Swiper>
+        {/* Swiper */}
+        <Swiper
+          modules={[Navigation]}
+          spaceBetween={24}
+          slidesPerView={1.15}
+          navigation={{
+            nextEl: ".custom-next",
+            prevEl: ".custom-prev",
+          }}
+          breakpoints={{
+            768: { slidesPerView: 2 },
+            1024: { slidesPerView: 3 },
+          }}
+          className="pb-8"
+        >
+          {reviews.map((review) => (
+            <SwiperSlide key={review.id} className="h-full">
+              <div className="border border-gray-300 p-6 h-full flex flex-col bg-white rounded-lg">
+                <div className="flex justify-between items-start mb-3">
+                  <div>
+                    <h3 className="font-semibold text-[#4A3B2D]">{review.name}</h3>
+                    <p className="text-sm text-gray-500">{review.date}</p>
+                  </div>
+                  <span className="flex items-center space-x-1 gap-1 text-sm font-medium text-[#4A3B2D]">
+                    <Star className="w-4 h-4 fill-current" /> {review.rating}
+                  </span>
+                </div>
+                <p className="text-gray-700 text-sm leading-relaxed mt-5 line-clamp-4">{review.text}</p>
+                <button className="mt-auto pt-4 text-sm font-semibold underline text-start">Read More</button>
+              </div>
+            </SwiperSlide>
+          ))}
+        </Swiper>
 
-            {/* Custom Navigation */}
-            <div className="flex justify-center gap-6 mt-10">
-                <button className="custom-prev text-black w-10 h-10 flex items-center justify-center rounded-full">
-                    <ChevronLeft className="w-5 h-5" />
-                </button>
-                <button className="custom-next text-black w-10 h-10 flex items-center justify-center rounded-full">
-                    <ChevronRight className="w-5 h-5" />
-                </button>
-            </div>
-        </section>
-    )
+        {/* Custom Navigation */}
+        <div className="hidden md:block lex justify-center gap-6 mt-10">
+          <button className="custom-prev text-black w-10 h-10 flex items-center justify-center rounded-full">
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+          <button className="custom-next text-black w-10 h-10 flex items-center justify-center rounded-full">
+            <ChevronRight className="w-5 h-5" />
+          </button>
+        </div>
+        <div className="md:hidden flex items-center space-x-8">
+          <button className=" md:hidden text-gray-400 text-2xl pt-10 hover:text-[#4A3B2D]">See All Reviews</button>
+        </div>
+      </section>
+    );
 }

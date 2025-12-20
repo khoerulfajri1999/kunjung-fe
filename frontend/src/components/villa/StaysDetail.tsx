@@ -258,7 +258,7 @@ export default function StaysDetail({ villa, date, setDate }: DetailProps) {
                     md:rounded-md md:border md:inline-block md:p-4
 
                     /* MOBILE FULLSCREEN */
-                    inset-0 z-40 p-4
+                    inset-0 z-40 
                     md:static md:inset-auto md:z-auto md:bg-transparent
                 "
               >
@@ -266,7 +266,7 @@ export default function StaysDetail({ villa, date, setDate }: DetailProps) {
                 <div className="md:hidden flex items-center justify-between mb-4">
                   <span className="font-medium text-lg">Select date</span>
                 </div>
-                <Calendar mode="single" selected={date} onSelect={setDate} numberOfMonths={isMobile ? 1 : 2} pagedNavigation className="w-full" />
+                <Calendar mode="single" selected={date} onSelect={setDate} numberOfMonths={isMobile ? 1 : 2} pagedNavigation className="w-full  border border-gray-300 rounded-xl" />
               </div>
             </div>
 
