@@ -157,7 +157,7 @@ export default function ShootSearchBar() {
     const isMobile = typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches;
 
     return (
-      <div className="max-w-5xl mx-auto px-4 mt-4 relative" ref={dropdownRef}>
+      <div className="max-w-5xl mx-auto px-6 md:px-4 mt-4 relative" ref={dropdownRef}>
         {/* === Search Bar === */}
         <div className="hidden md:flex items-center bg-[#FCFBF7] rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-gray-200 overflow-hidden h-[70px] font-secondary">
           {/* WHERE */}
@@ -272,7 +272,7 @@ export default function ShootSearchBar() {
             onClick={() => {
               router.push(`${pathname}?search=open`);
             }}
-            className="md:bg-[#7A3E2C] text-gray-500 cursor-pointer md:text-white border border-gray-300  w-full h-15 md:w-[50px] md:h-[50px] rounded-2xl  flex items-center justify-between px-14 md:px-0 md:justify-center hover:bg-gray-100 md:hover:bg-[#5c2e20] transition"
+            className="md:bg-[#7A3E2C] bg-[#FCFBF7] text-gray-500 cursor-pointer md:text-white border border-gray-300  w-full h-15 md:w-[50px] md:h-[50px] rounded-2xl  flex items-center justify-between px-14 md:px-0 md:justify-center hover:bg-gray-100 md:hover:bg-[#5c2e20] transition"
           >
             <span className=" md:hidden text-[16px] font-medium text-gray-300">Start your search</span>
             <FiSearch size={22} />

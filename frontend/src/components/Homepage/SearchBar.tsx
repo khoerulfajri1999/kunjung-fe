@@ -228,13 +228,13 @@ export default function SearchBar() {
         </div>
 
         {/* mobile */}
-        <div className="md:hidden">
+        <div className="md:hidden ">
           {/* Button Search */}
           <button
             onClick={() => {
               router.push(`${pathname}?search=open`);
             }}
-            className="md:bg-[#7A3E2C] text-gray-500 cursor-pointer md:text-white border border-gray-300  w-full h-15 md:w-[50px] md:h-[50px] rounded-2xl  flex items-center justify-between px-14 md:px-0 md:justify-center hover:bg-gray-100 md:hover:bg-[#5c2e20] transition"
+            className="md:bg-[#7A3E2C] bg-[#FCFBF7] text-gray-500 cursor-pointer md:text-white border border-gray-300  w-full h-15 md:w-[50px] md:h-[50px] rounded-2xl  flex items-center justify-between px-14 md:px-0 md:justify-center hover:bg-gray-100 md:hover:bg-[#5c2e20] transition"
           >
             <span className=" md:hidden text-[16px] font-medium text-gray-300">Start your search</span>
             <FiSearch size={22} />
@@ -281,7 +281,7 @@ export default function SearchBar() {
                     <li key={menu.name}>
                       <Link
                         href={`${menu.href}?search=open`}
-                         className={`decoration-2 underline-offset-4 ${pathname === menu.href || (pathname.includes(menu.href) && menu.href !== "/") ? "text-black underline" : "text-[#808080] hover:underline"}`}
+                        className={`decoration-2 underline-offset-4 ${pathname === menu.href || (pathname.includes(menu.href) && menu.href !== "/") ? "text-black underline" : "text-[#808080] hover:underline"}`}
                       >
                         {menu.name}
                       </Link>

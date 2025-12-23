@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function DefiningComport() {
     return (
-        <section className="py-5 md:mt-[64px]">
+        <section className="py-5 md:mt-16">
             <div className="max-w-9xl mx-auto px-6 flex flex-col gap-3 md:px-10 md:grid md:grid-cols-2 md:gap-10">
                 {/* Placeholder kiri atas (hanya untuk desktop, biar layout lama tetap) */}
                 <div className="hidden md:block md:order-1"></div>

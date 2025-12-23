@@ -10,8 +10,10 @@ import DefiningComport from "@/components/Homepage/DefiningComport";
 
 export default function HomePage() {
   return (
-    <div>
-      <SearchBar />
+    <div className="relative">
+      <div className="hidden md:block">
+        <SearchBar/>
+      </div>
       <HeroSection />
       <DefiningComport />
       <ProviderSection />

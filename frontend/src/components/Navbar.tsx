@@ -5,6 +5,9 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { LucideSearch, LucideUserCircle2 } from "lucide-react";
 import { FiSearch } from "react-icons/fi";
+import SearchBar from "./Homepage/SearchBar";
+import EventSearchBar from "./event/EventSearchBar";
+import ShootSearchBar from "./Shoots/ShootSearchBar";
 
 export default function Navbar() {
     const [show, setShow] = useState(true);
@@ -78,11 +81,10 @@ export default function Navbar() {
         }, 350);
     };
 
-
     return (
       <>
         {/* ================= NAVBAR ================= */}
-        <header className={`fixed top-0 left-0 w-full  backdrop-blur-sm bg-[#FCFBF7]/80 border-b border-gray-200 z-50 transition-transform duration-300 ${show ? "translate-y-0" : "-translate-y-full h-[73px]"}`}>
+        <header className={`fixed top-0 left-0 w-full backdrop-blur-sm bg-[#FCFBF7]/80 border-b border-gray-200 z-50 transition-transform duration-300 ${show ? "translate-y-0" : "-translate-y-full h-[73px]"}`}>
           {/* DESKTOP & MOBILE CONTAINER */}
           <div className="relative max-w-9xl mx-auto flex items-center justify-between px-6 md:px-4 lg:px-10 h-16 lg:h-20 font-secondary">
             {/* LEFT LOGO + TEXT (text hanya muncul di desktop) */}
@@ -144,12 +146,16 @@ export default function Navbar() {
 
               {/* ======= HAMBURGER (2 GARIS) ======= */}
               <button onClick={() => setOpenFullMenu(true)} className="cursor-pointer flex flex-col justify-center items-center space-y-2 group" aria-label="Open navigation menu">
-                <span className={`block h-[2px] transition-all duration-200 ${openFullMenu ? "w-16 bg-black" : "w-16 bg-gray-600 group-hover:w-[60px] group-hover:bg-black"}`}></span>
-                <span className={`block h-[2px] transition-all duration-200 ${openFullMenu ? "w-16 bg-black" : "w-16 bg-gray-600 group-hover:w-[60px] group-hover:bg-black"}`}></span>
+                <span className={`block h-0.5 transition-all duration-200 ${openFullMenu ? "w-16 bg-black" : "w-16 bg-gray-600 group-hover:w-[60px] group-hover:bg-black"}`}></span>
+                <span className={`block h-0.5 transition-all duration-200 ${openFullMenu ? "w-16 bg-black" : "w-16 bg-gray-600 group-hover:w-[60px] group-hover:bg-black"}`}></span>
               </button>
             </div>
           </div>
         </header>
+        <div className={`sticky top-1 z-999 mt-18 md:hidden ${show ? "top-18 transition-all duration-200" : "transition-all duration-200"}`}>
+          {/* Kondisi untuk tiga path */}
+          {pathname === "/events" ? <EventSearchBar /> : pathname === "/shoots" ? <ShootSearchBar /> : <SearchBar />}
+        </div>
 
         {/* ================= FULL TOP MENU (OVERLAY) ================= */}
         {openFullMenu && (
