@@ -485,7 +485,7 @@ export default function ShootSearchBar() {
                   setShowWhen(false);
                   setShowDate(false);
                   setShowWhere(false);
-                  //   setShowEvent(false);
+                  
                 }}
               >
                 {/* HEADER */}
@@ -645,7 +645,7 @@ export default function ShootSearchBar() {
                 key={loc.city}
                 onClick={() => {
                   setRegion(loc.city);
-                  setShowRegion(false);
+                 setShowRegion(false);
                 }}
                 className="flex items-center gap-4 p-3 hover:bg-gray-100 rounded-xl cursor-pointer"
               >

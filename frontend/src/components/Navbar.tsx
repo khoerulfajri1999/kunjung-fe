@@ -49,11 +49,7 @@ export default function Navbar() {
         return () => document.removeEventListener("mousedown", handleClickOutside);
     }, []);
 
-    // LOAD USER
-    useEffect(() => {
-        const savedUser = localStorage.getItem("user");
-        if (savedUser) setUser(JSON.parse(savedUser));
-    }, []);
+
 
     const handleLogout = () => {
         localStorage.removeItem("user");
@@ -84,7 +80,7 @@ export default function Navbar() {
     return (
       <>
         {/* ================= NAVBAR ================= */}
-        <header className={`fixed top-0 left-0 w-full backdrop-blur-sm bg-[#FCFBF7]/80 border-b border-gray-200 z-50 transition-transform duration-300 ${show ? "translate-y-0" : "-translate-y-full h-[73px]"}`}>
+        <header className={`fixed top-0 left-0 w-full backdrop-blur-sm bg-[#FCFBF7]/80 border-b border-gray-200 z-200 transition-transform duration-300 ${show ? "translate-y-0" : "-translate-y-full h-[73px]"}`}>
           {/* DESKTOP & MOBILE CONTAINER */}
           <div className="relative max-w-9xl mx-auto flex items-center justify-between px-6 md:px-4 lg:px-10 h-16 lg:h-20 font-secondary">
             {/* LEFT LOGO + TEXT (text hanya muncul di desktop) */}
@@ -116,46 +112,64 @@ export default function Navbar() {
                 {user ? <span className="font-semibold text-white text-xs lg:text-sm">{getInitials(user.firstName, user.lastName)}</span> : <LucideUserCircle2 size={24} className="text-gray-700 lg:w-7 lg:h-7" />}
               </button>
 
-              {/* DROPDOWN */}
-              {openMenu && (
-                <div className="absolute p-2 -right-4 md:right-0 top-10 lg:top-12 w-70 bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden animate-fadeIn">
-                  {user ? (
-                    <>
-                      <Link href="/reservations" className="block px-6 py-3 hover:bg-[#E9E8E4] hover:rounded-xl">
-                        Reservations
-                      </Link>
-                      <Link href="/edit-profile" className="block px-6 py-3 hover:bg-[#E9E8E4] hover:rounded-xl">
-                        Edit Personal Information
-                      </Link>
-                      <button onClick={handleLogout} className="w-full text-left px-6 py-3 hover:bg-[#E9E8E4] hover:rounded-xl">
-                        Log out
-                      </button>
-                    </>
-                  ) : (
-                    <>
-                      <Link href="/auth/login/guest" className="block px-6 py-3 hover:bg-[#E9E8E4] hover:rounded-xl">
-                        Guest
-                      </Link>
-                      <Link href="/auth/login/homeOwner" className="block px-6 py-3 hover:bg-[#E9E8E4] hover:rounded-xl">
-                        Home Owner
-                      </Link>
-                    </>
-                  )}
-                </div>
-              )}
-
               {/* ======= HAMBURGER (2 GARIS) ======= */}
               <button onClick={() => setOpenFullMenu(true)} className="cursor-pointer flex flex-col justify-center items-center space-y-2 group" aria-label="Open navigation menu">
-                <span className={`block h-0.5 transition-all duration-200 ${openFullMenu ? "w-16 bg-black" : "w-16 bg-gray-600 group-hover:w-[60px] group-hover:bg-black"}`}></span>
-                <span className={`block h-0.5 transition-all duration-200 ${openFullMenu ? "w-16 bg-black" : "w-16 bg-gray-600 group-hover:w-[60px] group-hover:bg-black"}`}></span>
+                <span className={`block h-0.5 transition-all duration-200 ${openFullMenu ? "w-12 md:w-16 bg-black" : "w-12 md:w-16 bg-gray-600 group-hover:w-[60px] group-hover:bg-black"}`}></span>
+                <span className={`block h-0.5 transition-all duration-200 ${openFullMenu ? "w-12 md:w-16 bg-black" : "w-12 md:w-16 bg-gray-600 group-hover:w-[60px] group-hover:bg-black"}`}></span>
               </button>
             </div>
           </div>
         </header>
-        <div className={`sticky top-1 z-999 mt-18 md:hidden ${show ? "top-18 transition-all duration-200" : "transition-all duration-200"}`}>
+        <div className={`sticky top-1 z-99 mt-18 md:hidden ${show ? "top-18 transition-all duration-200" : "transition-all duration-200"}`}>
           {/* Kondisi untuk tiga path */}
           {pathname === "/events" ? <EventSearchBar /> : pathname === "/shoots" ? <ShootSearchBar /> : <SearchBar />}
         </div>
+        {/* DROPDOWN */}
+        {openMenu && (
+          <div className="fixed inset-0 w-full h-screen md:h-auto z-200 bg-white md:absolute md:inset-auto md:right-20 md:top-12 md:w-70 border md:overflow-hidden border-gray-200 md:rounded-2xl shadow-sm animate-fadeIn">
+            <div className="flex flex-col h-full">
+              {/* HEADER (mobile) */}
+              <div className="flex items-center justify-between px-6 py-4 border-b md:hidden">
+                <p className="text-lg font-semibold">Menu</p>
+                <button onClick={() => setOpenMenu(false)} className="text-2xl cursor-pointer">
+                  ✕
+                </button>
+              </div>
+
+              {/* MENU ITEMS */}
+              <div className="flex-1 overflow-y-auto px-6 py-4 bg-white space-y-2">
+                {user ? (
+                  <>
+                    <Link href="/reservations" onClick={() => setOpenMenu(false)} className="border border-gray-300 py-5 rounded-xl block px-3 md:py-3 text-lg hover:bg-gray-100  hover:rounded-xl">
+                      Reservations
+                    </Link>
+                    <Link href="/edit-profile" onClick={() => setOpenMenu(false)} className="border border-gray-300 py-5 rounded-xl block px-3 md:py-3 text-lg hover:bg-gray-100  hover:rounded-xl">
+                      Edit Personal Information
+                    </Link>
+                    <button onClick={handleLogout} className="w-full text-left border border-gray-300 py-5 rounded-xl block px-3 md:py-3 text-lg hover:bg-gray-100  hover:rounded-xl">
+                      Log out
+                    </button>
+                    <div className="mt-auto px-6 py-4 md:hidden absolute bottom-4 sm:bottom-6 left-4 right-4 sm:left-6 sm:right-6 lg:left-10 lg:right-10">
+                      <p className="text-sm text-center text-gray-400 ">Your insider guides of curated boutique villas in Bandung, Indonesia.</p>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <Link href="/auth/login/guest" onClick={() => setOpenMenu(false)} className="border border-gray-300 py-5 rounded-xl block px-3 md:py-3 text-lg hover:bg-gray-100  hover:rounded-xl">
+                      Guest
+                    </Link>
+                    <Link href="/auth/login/homeOwner" onClick={() => setOpenMenu(false)} className="border border-gray-300 py-5 rounded-xl block px-3 md:py-3 text-lg hover:bg-gray-100  hover:rounded-xl">
+                      Home Owner
+                    </Link>
+                    <div className="mt-auto px-6 py-4 md:hidden absolute bottom-4 sm:bottom-6 left-4 right-4 sm:left-6 sm:right-6 lg:left-10 lg:right-10">
+                      <p className="text-sm text-center text-gray-400 ">Your insider guides of curated boutique villas in Bandung, Indonesia.</p>
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* ================= FULL TOP MENU (OVERLAY) ================= */}
         {openFullMenu && (
