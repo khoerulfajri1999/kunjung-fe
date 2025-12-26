@@ -26,8 +26,13 @@ export default function ShootSearchBar() {
     const [showShoot, setShowShoot] = useState(false);
     const [showWhere, setShowWhere] = useState(false);
     const [showWhen, setShowWhen] = useState(false);
+    const [step, setStep] = useState<"where" | "when" | "shoot">("where");
+    const [showTransition, setShowTransition] = useState(false);
     const router = useRouter();
     const searchParams = useSearchParams();
+    const whereRef = useRef<HTMLDivElement>(null);
+    const whenRef = useRef<HTMLDivElement>(null);
+    const shootRef = useRef<HTMLDivElement>(null);
 
     const isSearchOpen = searchParams.get("search") === "open";
 
@@ -60,6 +65,17 @@ export default function ShootSearchBar() {
     const [openShootSection, setOpenShootSection] = useState<ShootSection>("");
 
     const dropdownRef = useRef<HTMLDivElement>(null);
+    const isWhereFilled = region !== "";
+    const isWhenFilled = () => {
+      if (shootType === "instacation") {
+        return checkIn !== null && checkOut !== null;
+      }
+
+      return selectedDate !== null;
+    };
+
+    const isShootFilled = shootType !== "";
+    const isSearchEnabled = isWhereFilled && isWhenFilled() && isShootFilled;
 
     useEffect(() => {
         const handleClickOutside = (e: MouseEvent) => {
@@ -96,7 +112,9 @@ export default function ShootSearchBar() {
 
     const handleSelectShoot = (type: ShootOption) => {
         setShootType(type);
-        setShowShoot(false);
+        if (!isMobile) {
+          setShowShoot(false);
+        }
 
         // kalau instacation → pakai range (check in / check out)
         if (type === "instacation") {
@@ -124,16 +142,16 @@ export default function ShootSearchBar() {
         if (activeDateField === "checkin") {
             setCheckIn(start);
             setCheckOut(null);
-            // setelah pilih check-in, fokus otomatis ke checkout
             setActiveDateField("checkout");
             return;
         }
 
         if (activeDateField === "checkout") {
             setCheckOut(end);
-            // selesai pilih checkout → tutup popup date
-            setShowDate(false);
-            setShowWhen(false);
+            if (!isMobile) {
+              setShowDate(false);
+              setShowWhen(false);
+            }
             setActiveDateField(null);
         }
 
@@ -299,6 +317,11 @@ export default function ShootSearchBar() {
                     setSelectedDate(null);
                     setShootType("");
                     setActiveDateField("single");
+                    setShowTransition(false);
+                    setShowDate(false);
+                    setShowWhere(false);
+                    setShowWhen(false);
+                    setShowShoot(false);
                     setCheckIn(null);
                     setCheckOut(null);
                     // setEventType("");
@@ -330,9 +353,11 @@ export default function ShootSearchBar() {
                           flex flex-col overflow-hidden ${showWhere ? "h-90 " : "h-auto"}
                       `}
                 onClick={() => {
-                  setShowWhere(!showWhere);
+                  setShowWhere(true);
                   setShowWhen(false);
                   setShowDate(false);
+                  setStep("where");
+                  setShowTransition(true);
                   //   setShowEvent(false);
                   // setShowCheckIn(false);
                 }}
@@ -360,7 +385,6 @@ export default function ShootSearchBar() {
                         key={item.city}
                         onClick={() => {
                           setRegion(item.city);
-                          setShowWhere(false);
                         }}
                         className="flex items-center gap-4 p-4 hover:bg-gray-100 cursor-pointer"
                       >
@@ -391,8 +415,10 @@ export default function ShootSearchBar() {
               <div
                 className={` mt-3 px-6 py-5 mx-5 border border-gray-300 rounded-2xl cursor-pointer transition-all duration-300 flex flex-col overflow-hidden ${showWhen ? "h-130" : "h-auto"} `}
                 onClick={() => {
-                  setShowWhen(!showWhen);
-                  setShowDate(!showDate);
+                  setShowWhen(true);
+                  setShowDate(true);
+                  setStep("when");
+                  setShowTransition(true);
                   setShowWhere(false);
                   setShowShoot(false);
                 }}
@@ -416,8 +442,7 @@ export default function ShootSearchBar() {
                         className="p-3 rounded-xl hover:bg-gray-100 cursor-pointer"
                         onClick={() => {
                           setSelectedDate(today);
-                          setShowDate(false);
-                          setShowWhen(false);
+  
                         }}
                       >
                         <p className="font-semibold text-gray-800">Today</p>
@@ -428,8 +453,7 @@ export default function ShootSearchBar() {
                         className="p-3 rounded-xl hover:bg-gray-100 cursor-pointer"
                         onClick={() => {
                           setSelectedDate(tomorrow);
-                          setShowDate(false);
-                          setShowWhen(false);
+
                         }}
                       >
                         <p className="font-semibold text-gray-800">Tomorrow</p>
@@ -440,8 +464,7 @@ export default function ShootSearchBar() {
                         className="p-3 rounded-xl hover:bg-gray-100 cursor-pointer"
                         onClick={() => {
                           setSelectedDate(weekendStart);
-                          setShowDate(false);
-                          setShowWhen(false);
+
                         }}
                       >
                         <p className="font-semibold text-gray-800">This weekend</p>
@@ -455,8 +478,6 @@ export default function ShootSearchBar() {
                         date={selectedDate || new Date()}
                         onChange={(date: Date) => {
                           setSelectedDate(date);
-                          setShowDate(false);
-                          setShowWhen(false);
                         }}
                         color="#7A3E2C"
                         monthDisplayFormat="MMMM yyyy"
@@ -481,11 +502,12 @@ export default function ShootSearchBar() {
               <div
                 className={` mt-3 px-6 py-5 mx-5 border border-gray-300 rounded-2xl cursor-pointer transition-all duration-300 flex flex-col overflow-hidden ${showShoot ? "h-130" : "h-auto"} `}
                 onClick={() => {
-                  setShowShoot(!showShoot);
+                  setShowShoot(true);
+                  setStep("shoot");
+                  setShowTransition(true);
                   setShowWhen(false);
                   setShowDate(false);
                   setShowWhere(false);
-                  
                 }}
               >
                 {/* HEADER */}
@@ -498,9 +520,82 @@ export default function ShootSearchBar() {
                 {/* GARIS */}
                 {showShoot && <div className="mt-3 w-full h-px bg-gray-300 shrink-0" />}
               </div>
+              {showTransition && !isSearchEnabled ? (
+                <div className="mt-auto flex flex-row justify-between p-4">
+                  <button
+                    onClick={() => {
+                      setRegion("");
+                      setSelectedDate(null);
+                      setShootType("");
+                      setActiveDateField("single");
+                      setShowTransition(false);
+                      setShowWhere(false);
+                      setShowWhen(false);
+                      setShowDate(false);
+                      setShowShoot(false);
+                      setCheckIn(null);
+                      setCheckOut(null);
+                    }}
+                    className="cursor-pointer underline w-1/4 px-5 hover:text-[#a55a43] text-[#7A3E2C] py-4 rounded-xl flex items-center justify-center gap-3 text-lg font-medium"
+                  >
+                    Clear All
+                  </button>
+                  <button
+                    onClick={() => {
+                      if (step === "where") {
+                        setStep("when");
+                        setShowWhere(false);
+                        setShowWhen(true);
+                        setShowDate(true);
+                        setShowTransition(true);
+                        setTimeout(() => {
+                          whenRef.current?.scrollIntoView({ behavior: "smooth" });
+                        }, 100);
+                        return;
+                      }
 
+                      if (step === "when") {
+                        setStep("shoot");
+                        setShowWhen(false);
+                        setShowShoot(true);
+                        setShowDate(false);
+                        setShowTransition(false);
+
+                        setTimeout(() => {
+                          shootRef.current?.scrollIntoView({ behavior: "smooth" });
+                        }, 100);
+                        return;
+                      }
+                    }}
+                    className="cursor-pointer w-1/4 px-5 bg-[#7A3E2C] text-white py-4 rounded-xl text-lg font-medium"
+                  >
+                    Next
+                  </button>
+                </div>
+              ) : (
+                <div className={` mt-auto p-4`}>
+                  <Link href="/searchResult">
+                    <button
+                      disabled={!isSearchEnabled}
+                      onClick={() => {
+                        if (!isSearchEnabled) return;
+                        router.push(pathname);
+                      }}
+                      className={`
+                        cursor-pointer w-full py-4 rounded-xl
+                        flex items-center justify-center gap-3 text-lg font-medium
+                        transition
+                        ${isSearchEnabled ? "bg-[#7A3E2C] hover:bg-[#a55a43] text-white" : "bg-gray-300 text-gray-500 cursor-not-allowed"}
+                      `}
+                    >
+                      <FiSearch size={22} />
+                      Search
+                    </button>
+                  </Link>
+                </div>
+              )}
               {/* Search Button */}
-              <div className="mt-auto p-4">
+              {/* <div className="mt-auto p-4">
                 <Link href="/searchResult">
                   <button
                     onClick={() => {
@@ -512,7 +607,7 @@ export default function ShootSearchBar() {
                     Search
                   </button>
                 </Link>
-              </div>
+              </div> */}
             </div>
           )}
         </div>
@@ -645,7 +740,7 @@ export default function ShootSearchBar() {
                 key={loc.city}
                 onClick={() => {
                   setRegion(loc.city);
-                 setShowRegion(false);
+                  setShowRegion(false);
                 }}
                 className="flex items-center gap-4 p-3 hover:bg-gray-100 rounded-xl cursor-pointer"
               >

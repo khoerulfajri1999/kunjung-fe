@@ -10,14 +10,17 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 export default function SearchBar() {
     const [showWhere, setShowWhere] = useState(false);
+    const [showTransition, setShowTransition] = useState(false);
+    const [step, setStep] = useState<"where" | "when" | "who">("where");
     const [showWhen, setShowWhen] = useState(false);
     const [showCheckIn, setShowCheckIn] = useState(false);
     const [showCheckOut, setShowCheckOut] = useState(false);
     const [showGuests, setShowGuests] = useState(false);
-    const [showMobileSearch, setShowMobileSearch] = useState(false);
     const pathname = usePathname();
     const router = useRouter();
     const searchParams = useSearchParams();
+    const whenRef = useRef<HTMLDivElement>(null);
+    const whoRef = useRef<HTMLDivElement>(null);
 
     const isSearchOpen = searchParams.get("search") === "open";
 
@@ -80,6 +83,8 @@ export default function SearchBar() {
             }`;
     };
 
+    const isMobile = typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches;
+
     // label tanggal
     const formatLabelDate = (date: Date | null) => {
         if (!date) return "Select dates";
@@ -107,8 +112,11 @@ export default function SearchBar() {
 
         if (showCheckOut) {
             setCheckOutDate(end);
-            setShowCheckOut(false);
-            setShowWhen(false);
+            if (!isMobile) {
+              setShowCheckOut(false);
+              setShowWhen(false);
+            }
+            
             return;
         }
     };
@@ -149,8 +157,11 @@ export default function SearchBar() {
         </div>
     );
 
-    const isMobile = typeof window !== "undefined" &&
-                    window.matchMedia("(max-width: 767px)").matches;
+    const isWhereFilled = destination.trim() !== "";
+    const isWhenFilled = checkInDate !== null && checkOutDate !== null;
+    const isWhoFilled = totalGuests > 0;
+
+    const isSearchEnabled = isWhereFilled && isWhenFilled && isWhoFilled;
 
     return (
       <div className="max-w-5xl mx-auto px-6 md:px-4 mt-4 relative" ref={dropdownRef}>
@@ -267,6 +278,9 @@ export default function SearchBar() {
                     setShowWhen(false);
                     setShowGuests(false);
                     setShowCheckIn(false);
+                    setShowTransition(false);
+                    setShowCheckIn(false);
+                    setShowCheckOut(false);
                   }}
                   className="text-[#7A3E2C] font-medium text-base cursor-pointer hover:text-[#ca8d7b]"
                 >
@@ -300,10 +314,13 @@ export default function SearchBar() {
                         ${showWhere ? "h-90" : "h-auto"}
                     `}
                 onClick={() => {
-                  setShowWhere(!showWhere);
+                  setShowWhere(true);
+                  setStep("where");
+                  setShowTransition(true);
                   setShowWhen(false);
                   setShowGuests(false);
                   setShowCheckIn(false);
+                  setShowCheckOut(false);
                 }}
               >
                 {/* HEADER */}
@@ -338,7 +355,6 @@ export default function SearchBar() {
                         key={item.city}
                         onClick={() => {
                           setDestination(item.city);
-                          setShowWhere(false);
                         }}
                         className="flex items-center gap-4 p-4
                                 hover:bg-gray-100 cursor-pointer
@@ -369,16 +385,20 @@ export default function SearchBar() {
 
               {/* When */}
               <div
+                ref={whenRef}
                 className={`mt-3 px-6 py-5 border border-gray-300  rounded-2xl mx-5
                             cursor-pointer transition-all duration-300
                             ${showWhen ? "h-130" : "h-auto"}
                             overflow-hidden flex flex-col
                         `}
                 onClick={() => {
-                  setShowCheckIn(!showCheckIn);
-                  setShowWhen(!showWhen);
+                  setShowWhen(true); 
+                  setShowCheckIn(true); 
+                  setShowCheckOut(false); 
+                  setStep("when");
                   setShowWhere(false);
                   setShowGuests(false);
+                  setShowTransition(true);
                 }}
               >
                 {/* Header */}
@@ -401,16 +421,20 @@ export default function SearchBar() {
 
               {/* Who */}
               <div
+                ref={whoRef}
                 className={`mt-3 px-6 py-5 border  border-gray-300 rounded-2xl mx-5 
                         cursor-pointer
                         ${showGuests ? "h-110" : "h-auto"}
                         overflow-hidden flex flex-col
                     `}
                 onClick={() => {
-                  setShowGuests(!showGuests);
+                  setShowGuests(true);
+                  setStep("who");
                   setShowWhere(false);
                   setShowWhen(false);
                   setShowCheckIn(false);
+                  setShowCheckOut(false);
+                  setShowTransition(false);
                 }}
               >
                 {/* Header */}
@@ -430,20 +454,81 @@ export default function SearchBar() {
                 )}
               </div>
 
-              {/* Search Button */}
-              <div className="mt-auto p-4">
-                <Link href="/searchResult">
+              {showTransition && !isSearchEnabled ? (
+                <div className="mt-auto flex flex-row justify-between p-4">
                   <button
                     onClick={() => {
-                      router.push(pathname);
+                      setDestination("");
+                      setCheckInDate(null);
+                      setCheckOutDate(null);
+                      setAdults(0);
+                      setChildren(0);
+                      setInfants(0);
+                      setShowWhere(false);
+                      setShowWhen(false);
+                      setShowGuests(false);
+                      setShowCheckIn(false);
+                      setShowTransition(false);
                     }}
-                    className="cursor-pointer w-full hover:bg-[#a55a43] bg-[#7A3E2C] text-white py-4 rounded-xl flex items-center justify-center gap-3 text-lg font-medium"
+                    className="cursor-pointer underline w-1/4 px-5 hover:text-[#a55a43] text-[#7A3E2C] py-4 rounded-xl flex items-center justify-center gap-3 text-lg font-medium"
                   >
-                    <FiSearch size={22} />
-                    Search
+                    Clear All
                   </button>
-                </Link>
-              </div>
+                  <button
+                    onClick={() => {
+                      if (step === "where") {
+                        setStep("when");
+                        setShowWhere(false);
+                        setShowWhen(true);
+                        setShowCheckIn(true);
+                        setShowTransition(true);
+                        setTimeout(() => {
+                          whenRef.current?.scrollIntoView({ behavior: "smooth" });
+                        }, 100);
+                        return;
+                      }
+
+                      if (step === "when") {
+                        setStep("who");
+                        setShowWhen(false);
+                        setShowCheckIn(false);
+                        setShowCheckOut(false);
+                        setShowGuests(true);
+                        setShowTransition(false);
+
+                        setTimeout(() => {
+                          whoRef.current?.scrollIntoView({ behavior: "smooth" });
+                        }, 100);
+                        return;
+                      }
+                    }}
+                    className="cursor-pointer w-1/4 px-5 bg-[#7A3E2C] text-white py-4 rounded-xl text-lg font-medium"
+                  >
+                    Next
+                  </button>
+                </div>
+              ) : (
+                <div className={` mt-auto p-4`}>
+                  <Link href="/searchResult">
+                    <button
+                      disabled={!isSearchEnabled}
+                      onClick={() => {
+                        if (!isSearchEnabled) return;
+                        router.push(pathname);
+                      }}
+                      className={`
+                        cursor-pointer w-full py-4 rounded-xl
+                        flex items-center justify-center gap-3 text-lg font-medium
+                        transition
+                        ${isSearchEnabled ? "bg-[#7A3E2C] hover:bg-[#a55a43] text-white" : "bg-gray-300 text-gray-500 cursor-not-allowed"}
+                      `}
+                    >
+                      <FiSearch size={22} />
+                      Search
+                    </button>
+                  </Link>
+                </div>
+              )}
             </div>
           )}
         </div>

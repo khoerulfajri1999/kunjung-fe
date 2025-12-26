@@ -17,9 +17,14 @@ export default function EventSearchBar() {
   const [showWhen, setShowWhen] = useState(false);
   const [showDate, setShowDate] = useState(false);
   const [showEvent, setShowEvent] = useState(false);
+  const [step, setStep] = useState<"where" | "when" | "event">("where");
+  const [showTransition, setShowTransition] = useState(false);
   const [showMobileSearch, setShowMobileSearch] = useState(false);
   const router = useRouter();
   const searchParams = useSearchParams();
+  const whereRef = useRef<HTMLDivElement>(null);
+  const whenRef = useRef<HTMLDivElement>(null);
+  const eventRef = useRef<HTMLDivElement>(null);
 
   const isSearchOpen = searchParams.get("search") === "open";
   const pathname = usePathname();
@@ -33,6 +38,11 @@ export default function EventSearchBar() {
     { name: "shoots", href: "/shoots" },
   ];
   const dropdownRef = useRef<HTMLDivElement>(null);
+  /* ================= VALIDATION ================= */
+  const isWhereFilled = region !== "";
+  const isWhenFilled = selectedDate !== null;
+  const isEventFilled = eventType !== "";
+  const isSearchEnabled = isWhereFilled && isWhenFilled && isEventFilled;
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -90,9 +100,13 @@ export default function EventSearchBar() {
     });
   };
 
+  const isMobile = typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches;
+
   const handleSelectEvent = (name: string) => {
     setEventType(name);
-    setShowEvent(false);
+      if (!isMobile) {
+        setShowEvent(false);
+      }
   };
 
   return (
@@ -183,6 +197,10 @@ export default function EventSearchBar() {
                   setRegion("");
                   setSelectedDate(null);
                   setEventType("");
+                  setShowTransition(false);
+                  setShowWhen(false);
+                  setShowEvent(false);
+                  setShowWhere(false);
                 }}
                 className="text-[#7A3E2C] font-medium text-base cursor-pointer hover:text-[#ca8d7b]"
               >
@@ -211,7 +229,9 @@ export default function EventSearchBar() {
                           flex flex-col overflow-hidden ${showWhere ? "h-90" : "h-auto"}
                       `}
               onClick={() => {
-                setShowWhere(!showWhere);
+                setShowWhere(true);
+                setStep("where");
+                setShowTransition(true);
                 setShowWhen(false);
                 setShowDate(false);
                 setShowEvent(false);
@@ -241,7 +261,7 @@ export default function EventSearchBar() {
                       key={item.city}
                       onClick={() => {
                         setRegion(item.city);
-                        setShowWhere(false);
+                        // setShowWhere(false);
                       }}
                       className="flex items-center gap-4 p-4 hover:bg-gray-100 cursor-pointer"
                     >
@@ -272,10 +292,12 @@ export default function EventSearchBar() {
             <div
               className={` mt-3 px-6 py-5 mx-5 border border-gray-300 rounded-2xl cursor-pointer transition-all duration-300 flex flex-col overflow-hidden ${showWhen ? "h-130" : "h-auto"} `}
               onClick={() => {
-                setShowWhen(!showWhen);
-                setShowDate(!showDate);
+                setShowWhen(true);
+                setStep("when");
+                setShowDate(true);
                 setShowWhere(false);
                 setShowEvent(false);
+                setShowTransition(true);
               }}
             >
               {/* HEADER */}
@@ -289,54 +311,46 @@ export default function EventSearchBar() {
 
               {/* === DROPDOWN DATE (INSIDE CARD) === */}
               {showDate && (
-                <div className="mt-3 flex-1 bg-[#FCFBF7] rounded-xl border border-gray-200 shadow-inner flex overflow-hidden  " onClick={(e) => e.stopPropagation()}>
+                <div className="mt-3 flex-col bg-[#FCFBF7] rounded-xl border border-gray-200 shadow-inner flex overflow-hidden  " onClick={(e) => e.stopPropagation()}>
                   {/* LEFT QUICK OPTIONS */}
-                  <div className="w-[40%] bg-[#F9F8F4] flex flex-col gap-3 p-2 border-r border-gray-200 overflow-y-auto">
+                  <div className="w-full bg-[#F9F8F4] flex flex-row gap-3 p-2 border-r border-gray-200 overflow-y-auto">
                     <div
                       className="p-3 rounded-xl hover:bg-gray-100 cursor-pointer"
                       onClick={() => {
                         setSelectedDate(today);
-                        setShowDate(false);
-                        setShowWhen(false);
                       }}
                     >
                       <p className="font-semibold text-gray-800">Today</p>
-                      <p className="text-sm text-gray-500">{format(today, "MMMM dd")}</p>
+                      <p className="text-xs text-gray-500">{format(today, "MMMM dd")}</p>
                     </div>
 
                     <div
                       className="p-3 rounded-xl hover:bg-gray-100 cursor-pointer"
                       onClick={() => {
                         setSelectedDate(tomorrow);
-                        setShowDate(false);
-                        setShowWhen(false);
                       }}
                     >
                       <p className="font-semibold text-gray-800">Tomorrow</p>
-                      <p className="text-sm text-gray-500">{format(tomorrow, "MMMM dd")}</p>
+                      <p className="text-xs text-gray-500">{format(tomorrow, "MMMM dd")}</p>
                     </div>
 
                     <div
                       className="p-3 rounded-xl hover:bg-gray-100 cursor-pointer"
                       onClick={() => {
                         setSelectedDate(weekendStart);
-                        setShowDate(false);
-                        setShowWhen(false);
                       }}
                     >
                       <p className="font-semibold text-gray-800">This weekend</p>
-                      <p className="text-sm text-gray-500">{`${format(weekendStart, "MMMM dd")} - ${format(weekendEnd, "dd")}`}</p>
+                      <p className="text-xs text-gray-500">{`${format(weekendStart, "MMMM dd")} - ${format(weekendEnd, "dd")}`}</p>
                     </div>
                   </div>
 
-                  {/* RIGHT CALENDAR */}
-                  <div className="flex-1 bg-white p-4 overflow-y-auto">
+                  {/* TOP CALENDAR */}
+                  <div className="w-full bg-white p-4 overflow-y-auto">
                     <Calendar
                       date={selectedDate || new Date()}
                       onChange={(date: Date) => {
                         setSelectedDate(date);
-                        setShowDate(false);
-                        setShowWhen(false);
                       }}
                       color="#7A3E2C"
                       monthDisplayFormat="MMMM yyyy"
@@ -356,10 +370,12 @@ export default function EventSearchBar() {
             <div
               className={` mt-3 px-6 py-5 mx-5 border border-gray-300 rounded-2xl cursor-pointer transition-all duration-300 flex flex-col overflow-hidden ${showEvent ? "h-130" : "h-auto"} `}
               onClick={() => {
-                setShowEvent(!showEvent);
+                setShowEvent(true);
                 setShowDate(false);
+                setStep("event");
                 setShowWhere(false);
                 setShowWhen(false);
+                setShowTransition(false);
               }}
             >
               {/* HEADER */}
@@ -372,20 +388,76 @@ export default function EventSearchBar() {
               {showEvent && <div className="mt-3 w-full h-px bg-gray-300 shrink-0" />}
             </div>
 
-            {/* Search Button */}
-            <div className="mt-auto p-4">
-              <Link href="/searchResult">
+            {showTransition && !isSearchEnabled ? (
+              <div className="mt-auto flex flex-row justify-between p-4">
                 <button
                   onClick={() => {
-                    router.push(pathname);
+                    setRegion("");
+                    setSelectedDate(null);
+                    setEventType("");
+                    setShowTransition(false);
+                    setShowWhen(false);
+                    setShowEvent(false);
+                    setShowWhere(false);
                   }}
-                  className="cursor-pointer w-full hover:bg-[#a55a43] bg-[#7A3E2C] text-white py-4 rounded-xl flex items-center justify-center gap-3 text-lg font-medium"
+                  className="cursor-pointer underline w-1/4 px-5 hover:text-[#a55a43] text-[#7A3E2C] py-4 rounded-xl flex items-center justify-center gap-3 text-lg font-medium"
                 >
-                  <FiSearch size={22} />
-                  Search
+                  Clear All
                 </button>
-              </Link>
-            </div>
+                <button
+                  onClick={() => {
+                    if (step === "where") {
+                      setStep("when");
+                      setShowWhere(false);
+                      setShowWhen(true);
+                      setShowDate(true);
+                      setShowTransition(true);
+                      setTimeout(() => {
+                        whenRef.current?.scrollIntoView({ behavior: "smooth" });
+                      }, 100);
+                      return;
+                    }
+
+                    if (step === "when") {
+                      setStep("event");
+                      setShowWhen(false);
+                      setShowEvent(true);
+                      setShowDate(false);
+                      setShowTransition(false);
+
+                      setTimeout(() => {
+                        eventRef.current?.scrollIntoView({ behavior: "smooth" });
+                      }, 100);
+                      return;
+                    }
+                  }}
+                  className="cursor-pointer w-1/4 px-5 bg-[#7A3E2C] text-white py-4 rounded-xl text-lg font-medium"
+                >
+                  Next
+                </button>
+              </div>
+            ) : (
+              <div className={` mt-auto p-4`}>
+                <Link href="/searchResult">
+                  <button
+                    disabled={!isSearchEnabled}
+                    onClick={() => {
+                      if (!isSearchEnabled) return;
+                      router.push(pathname);
+                    }}
+                    className={`
+                        cursor-pointer w-full py-4 rounded-xl
+                        flex items-center justify-center gap-3 text-lg font-medium
+                        transition
+                        ${isSearchEnabled ? "bg-[#7A3E2C] hover:bg-[#a55a43] text-white" : "bg-gray-300 text-gray-500 cursor-not-allowed"}
+                      `}
+                  >
+                    <FiSearch size={22} />
+                    Search
+                  </button>
+                </Link>
+              </div>
+            )}
           </div>
         )}
       </div>

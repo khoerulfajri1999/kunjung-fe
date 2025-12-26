@@ -120,7 +120,7 @@ export default function Navbar() {
             </div>
           </div>
         </header>
-        <div className={`sticky top-1 z-99 mt-18 md:hidden ${show ? "top-18 transition-all duration-200" : "transition-all duration-200"}`}>
+        <div className={`sticky top-1 ${openMenu ? "z-99" : "z-999"} mt-18 md:hidden ${show ? "top-18 transition-[top] duration-200" : "transition-[top] duration-200"}`}>
           {/* Kondisi untuk tiga path */}
           {pathname === "/events" ? <EventSearchBar /> : pathname === "/shoots" ? <ShootSearchBar /> : <SearchBar />}
         </div>
@@ -266,11 +266,11 @@ export default function Navbar() {
                   </div>
                 </div>
 
-                {/* SEARCH BAR – hanya mobile, biar sama seperti desain */}
                 <div className="mt-6 lg:hidden">
                   <button
                     onClick={() => {
                       handleCloseMenu();
+
                       router.push(`${pathname}?search=open`);
                     }}
                     className="cursor-pointer flex w-full items-center justify-between rounded-2xl border border-[#F5E9E2] px-5 py-6 text-sm mb-5"
