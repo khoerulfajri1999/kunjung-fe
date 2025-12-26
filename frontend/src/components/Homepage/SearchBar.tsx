@@ -164,7 +164,7 @@ export default function SearchBar() {
     const isSearchEnabled = isWhereFilled && isWhenFilled && isWhoFilled;
 
     return (
-      <div className="max-w-5xl mx-auto px-6 md:px-4 mt-4 relative" ref={dropdownRef}>
+      <div className="max-w-5xl mx-auto px-6 md:px-4 relative" ref={dropdownRef}>
         <div className="hidden md:flex items-center justify-center bg-[#FCFBF7] rounded-2xl shadow-lg border border-gray-200 overflow-hidden h-[70px] font-secondary">
           {/* versi desktop */}
           {/* Where */}
@@ -259,6 +259,19 @@ export default function SearchBar() {
                 <button
                   onClick={() => {
                     router.push(pathname);
+                    setDestination("");
+                    setCheckInDate(null);
+                    setCheckOutDate(null);
+                    setAdults(0);
+                    setChildren(0);
+                    setInfants(0);
+                    setShowWhere(false);
+                    setShowWhen(false);
+                    setShowGuests(false);
+                    setShowCheckIn(false);
+                    setShowTransition(false);
+                    setShowCheckIn(false);
+                    setShowCheckOut(false);
                   }}
                   className="cursor-pointer "
                 >

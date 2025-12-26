@@ -7,6 +7,7 @@ export default function Footer() {
     const pathname = usePathname();
 
     const isVillaDetail = pathname.startsWith("/houses/villa/");
+    const isVillaReserveMobile = pathname.startsWith("/houses/villa/") && pathname.includes("/reserve");
 
     const linkClass = (href: string) =>
         pathname === href || pathname.startsWith(href + "/")
@@ -18,6 +19,7 @@ export default function Footer() {
         className={`
         bg-[#7A3E2C] text-[#F5E9E2]
         ${isVillaDetail ? "mb-24 md:mb-0" : ""}
+        ${isVillaReserveMobile ? "hidden md:block" : ""}
       `}
       >
         <div className="max-w-9xl mx-auto px-6 sm:px-10 pt-10 pb-8 flex flex-col min-h-[470px] sm:min-h-[520px] lg:min-h-[600px] font-primary">

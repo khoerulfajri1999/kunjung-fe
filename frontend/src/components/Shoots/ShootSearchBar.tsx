@@ -175,7 +175,7 @@ export default function ShootSearchBar() {
     const isMobile = typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches;
 
     return (
-      <div className="max-w-5xl mx-auto px-6 md:px-4 mt-4 relative" ref={dropdownRef}>
+      <div className="max-w-5xl mx-auto px-6 md:px-4 relative" ref={dropdownRef}>
         {/* === Search Bar === */}
         <div className="hidden md:flex items-center bg-[#FCFBF7] rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-gray-200 overflow-hidden h-[70px] font-secondary">
           {/* WHERE */}
@@ -304,6 +304,17 @@ export default function ShootSearchBar() {
                 <button
                   onClick={() => {
                     router.push(pathname);
+                    setRegion("");
+                    setSelectedDate(null);
+                    setShootType("");
+                    setActiveDateField("single");
+                    setShowTransition(false);
+                    setShowDate(false);
+                    setShowWhere(false);
+                    setShowWhen(false);
+                    setShowShoot(false);
+                    setCheckIn(null);
+                    setCheckOut(null);
                   }}
                   className="cursor-pointer "
                 >
@@ -435,9 +446,9 @@ export default function ShootSearchBar() {
 
                 {/* === DROPDOWN DATE (INSIDE CARD) === */}
                 {showDate && activeDateField === "single" && (
-                  <div className="mt-3 flex-1 bg-[#FCFBF7] rounded-xl border border-gray-200 shadow-inner flex overflow-hidden  " onClick={(e) => e.stopPropagation()}>
+                  <div className="mt-3 flex flex-col bg-[#FCFBF7] rounded-xl border border-gray-200 shadow-inner flex overflow-hidden  " onClick={(e) => e.stopPropagation()}>
                     {/* LEFT QUICK OPTIONS */}
-                    <div className="w-[40%] bg-[#F9F8F4] flex flex-col gap-3 p-2 border-r border-gray-200 overflow-y-auto">
+                    <div className="w-full bg-[#F9F8F4] flex flex-row gap-3 p-2 border-r border-gray-200 overflow-y-auto">
                       <div
                         className="p-3 rounded-xl hover:bg-gray-100 cursor-pointer"
                         onClick={() => {
@@ -446,7 +457,7 @@ export default function ShootSearchBar() {
                         }}
                       >
                         <p className="font-semibold text-gray-800">Today</p>
-                        <p className="text-sm text-gray-500">{format(today, "MMMM dd")}</p>
+                        <p className="text-xs text-gray-500">{format(today, "MMMM dd")}</p>
                       </div>
 
                       <div
@@ -457,7 +468,7 @@ export default function ShootSearchBar() {
                         }}
                       >
                         <p className="font-semibold text-gray-800">Tomorrow</p>
-                        <p className="text-sm text-gray-500">{format(tomorrow, "MMMM dd")}</p>
+                        <p className="text-xs text-gray-500">{format(tomorrow, "MMMM dd")}</p>
                       </div>
 
                       <div
@@ -468,12 +479,12 @@ export default function ShootSearchBar() {
                         }}
                       >
                         <p className="font-semibold text-gray-800">This weekend</p>
-                        <p className="text-sm text-gray-500">{`${format(weekendStart, "MMMM dd")} - ${format(weekendEnd, "dd")}`}</p>
+                        <p className="text-xs text-gray-500">{`${format(weekendStart, "MMMM dd")} - ${format(weekendEnd, "dd")}`}</p>
                       </div>
                     </div>
 
                     {/* RIGHT CALENDAR */}
-                    <div className="flex-1 bg-white p-4 overflow-y-auto">
+                    <div className="flex-1 px-4 bg-white overflow-y-auto">
                       <Calendar
                         date={selectedDate || new Date()}
                         onChange={(date: Date) => {

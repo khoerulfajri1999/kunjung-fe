@@ -110,7 +110,7 @@ export default function EventSearchBar() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-6 md:px-4 mt-4 relative" ref={dropdownRef}>
+    <div className="max-w-5xl mx-auto px-6 md:px-4 relative" ref={dropdownRef}>
       {/* === Search Bar === */}
       <div className="hidden md:flex items-center bg-[#FCFBF7] rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-gray-200 overflow-hidden h-[70px] font-secondary">
         {/* WHERE */}
@@ -185,6 +185,13 @@ export default function EventSearchBar() {
               <button
                 onClick={() => {
                   router.push(pathname);
+                  setRegion("");
+                  setSelectedDate(null);
+                  setEventType("");
+                  setShowTransition(false);
+                  setShowWhen(false);
+                  setShowEvent(false);
+                  setShowWhere(false);
                 }}
                 className="cursor-pointer "
               >
@@ -346,7 +353,7 @@ export default function EventSearchBar() {
                   </div>
 
                   {/* TOP CALENDAR */}
-                  <div className="w-full bg-white p-4 overflow-y-auto">
+                  <div className="w-full bg-white px-4 overflow-y-auto">
                     <Calendar
                       date={selectedDate || new Date()}
                       onChange={(date: Date) => {

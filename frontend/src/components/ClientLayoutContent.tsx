@@ -10,6 +10,9 @@ export default function ClientLayoutContent({
     children: React.ReactNode;
 }) {
     const pathname = usePathname();
+    const isVillaDetailPage = pathname?.startsWith("/houses/villa/");
+    const isVillaReservePage = pathname?.startsWith("/houses/villa/") && pathname?.includes("/reserve");
+    const hideFooterMobile = isVillaReservePage;
 
     // Cek apakah halaman khusus tanpa layout
     const isPhotosPage = pathname?.includes("/photos");
@@ -17,12 +20,13 @@ export default function ClientLayoutContent({
 
     // Tentukan apakah layout perlu ditampilkan
     const hideLayout = isPhotosPage || isReservePage;
+    const mainPaddingClass = !hideLayout ? isVillaDetailPage ? "pt-0 md:pt-20"  : "pt-20" : "";
 
     return (
-        <>
-            {!hideLayout && <Navbar />}
-            <main className={!hideLayout ? "pt-20" : ""}>{children}</main>
-            {!hideLayout && <Footer />}
-        </>
+      <>
+        {!hideLayout && <Navbar />}
+        <main className={mainPaddingClass}>{children}</main>
+        {!hideLayout && <Footer />}
+      </>
     );
 }

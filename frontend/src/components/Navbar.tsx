@@ -120,7 +120,7 @@ export default function Navbar() {
             </div>
           </div>
         </header>
-        <div className={`sticky top-1 ${openMenu ? "z-99" : "z-999"} mt-18 md:hidden ${show ? "top-18 transition-[top] duration-200" : "transition-[top] duration-200"}`}>
+        <div className={`sticky top-[0.1px] py-2 ${openMenu ? "z-99" : "z-999"} mt-18 md:hidden ${show ? "top-18 transition-[top] duration-200 " : "transition-[top] duration-200 bg-[#FCFBF7]/80 backdrop-blur-sm"}`}>
           {/* Kondisi untuk tiga path */}
           {pathname === "/events" ? <EventSearchBar /> : pathname === "/shoots" ? <ShootSearchBar /> : <SearchBar />}
         </div>

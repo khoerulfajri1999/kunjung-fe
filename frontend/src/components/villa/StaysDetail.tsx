@@ -355,15 +355,14 @@ export default function StaysDetail({ villa, date, setDate }: DetailProps) {
             <Card
               className={`
                 fixed bottom-0 left-0 right-0
-                z-50
+                z-[9999]   /* NAIKKAN */
                 bg-[#fcfbf7]
                 border-t border-[#E7E6E2]
                 shadow-[0_-8px_30px_rgba(0,0,0,0.12)]
-                
                 lg:hidden
                 overflow-hidden
-                    ${openSheet ? "h-[92vh] rounded-t-3xl" : "h-[96px] rounded-t-2xl"}
-                `}
+                ${openSheet ? "h-[92vh] rounded-t-3xl" : "h-[96px] rounded-t-2xl"}
+              `}
             >
               {/* HANDLE BAR */}
               <div className={`${openSheet ? "block" : "hidden"} w-full cursor-pointer`} onClick={() => setOpenSheet(!openSheet)}>
