@@ -24,7 +24,7 @@ export default function NavbarPhotos() {
     const id = pathname?.split("/")[3];
 
     return (
-        <nav className="flex items-center justify-between w-full px-10 py-5 border-b-2 border-gray-200 bg-[#FCFBF7]">
+        <nav className="flex items-center justify-between w-full md:px-10 py-5 border-b-2 border-gray-200 bg-[#FCFBF7]">
             {/* Tombol Kembali */}
             <button
                 onClick={() => router.push(`/houses/villa/${id}`)}

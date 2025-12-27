@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { CreditCard, Banknote, MapPin, Star } from "lucide-react";
 
@@ -12,16 +12,24 @@ import GuestModal from "./GuestModal";
 export default function ReservePage() {
     const [selected, setSelected] = useState<string | null>(null);
     const [selectedBank, setSelectedBank] = useState<string | null>(null);
-    const [confirmed, setConfirmed] = useState(false); // ⬅️ state baru untuk ubah tampilan setelah klik Next
+    const [confirmed, setConfirmed] = useState(false); 
+    const [payment, setPayment] = useState(false);
+    const [showPaymentMethod, setShowPaymentMethod] = useState(false); 
+    const [formPaymentMethod, setFormPaymentMethod] = useState(false); 
+    const [showGopay, setShowGopay] = useState(false);
+    const [showCard, setShowCard] = useState(false);
+    const [showVa, setShowVa] = useState(false);
+    const [gopayNumber, setGopayNumber] = useState("");
 
-    // 🟢 Tambahan state untuk modal
     const [showDateModal, setShowDateModal] = useState(false);
     const [showGuestModal, setShowGuestModal] = useState(false);
     const [dateRange, setDateRange] = useState<Range[]>([
         { startDate: new Date(), endDate: new Date(), key: "selection" },
     ]);
     const [guests, setGuests] = useState(10);
-    const [mobileStep, setMobileStep] = useState<1 | 2 >(1);
+    // const [mobileStep, setMobileStep] = useState<1 | 2 >(1);
+    const [mobileStep, setMobileStep] = useState<number>(1);
+
 
     // Toggle metode pembayaran
     const handlePaymentSelect = (option: string) => {
@@ -34,15 +42,35 @@ export default function ReservePage() {
         setSelectedBank(selectedBank === bank ? null : bank);
     };
 
-    // Klik Next -> ubah tampilan
     const handleNext = () => {
-        if (selected) setConfirmed(true);
+      if (mobileStep === 1) {
+        setMobileStep(2);
+      } else if (mobileStep === 2) {
+        if (!selected) return;
+        setConfirmed(true);
+        setMobileStep(3);
+      }
     };
 
-    // Klik Change -> kembali ke awal
     const handleChange = () => {
         setConfirmed(false);
     };
+
+    const handleChangePaymentMethod = () => {
+      setMobileStep(2);
+      setConfirmed(false);
+      setFormPaymentMethod(true);
+    };
+
+    const handlePayment = () => {
+      if (selected === "card") {
+        setShowCard(true);
+      } else if (selected === "gopay") {
+        setShowGopay(true);
+      } else if (selected === "va"){
+        setShowVa(true);
+      }
+    }
 
     // Menentukan teks metode yang dipilih
     const getPaymentText = () => {
@@ -56,6 +84,13 @@ export default function ReservePage() {
         }
         return "";
     };
+    const bankList = [
+      { id: "bca", name: "Bank Central Asia", src: "/images/bca.png" },
+      { id: "mandiri", name: "Bank Mandiri", src: "/images/mandiri.png" },
+      { id: "bni", name: "Bank Negara Indonesia", src: "/images/bni.png" },
+    ];
+
+    const selectedBankData = bankList.find((b) => b.id === selectedBank);
 
     return (
       <div className="min-h-screen bg-[#FCFBF7] md:py-16 px-6 pt-4 lg:px-10 mt-2 font-secondary text-gray-800">
@@ -319,19 +354,19 @@ export default function ReservePage() {
               <div className="flex-1 pb-28">
                 <h1 className="font-semibold text-lg pb-3">Review and continue</h1>
 
-                <div className="shadow-md rounded-2xl border border-gray-300 p-6 font-secondary text-gray-800 bg-white">
+                <div className="shadow-md rounded-2xl min-h-3/4 border border-gray-300 p-6 font-secondary text-gray-800">
                   {/* Header Villa */}
                   <div className="flex items-start gap-6 mb-4">
-                    <div className="w-24 h-24 relative rounded-lg overflow-hidden flex-shrink-0">
+                    <div className="w-30 h-30 relative rounded-2xl overflow-hidden flex-shrink-0">
                       <Image src="/images/villa-1.jpg" alt="Silas House" fill className="object-cover" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-semibold text-gray-900 leading-tight">Silas House</h3>
+                      <h3 className="text-3xl font-semibold text-gray-900 leading-tight">Silas House</h3>
                       <div className="flex items-center gap-2 text-gray-500 text-xs mt-1">
                         <MapPin size={12} />
                         <span>Setiabudi, Bandung</span>
                       </div>
-                      <div className="flex items-center gap-1 text-sm text-gray-700 mt-2">
+                      <div className="flex items-center gap-1 text-lg text-gray-700 mt-8">
                         <Star className="w-4 h-4 fill-black text-black" />
                         <span className="font-medium">4.9</span>
                         <span className="text-gray-500">(43)</span>
@@ -340,15 +375,15 @@ export default function ReservePage() {
                   </div>
 
                   {/* Description */}
-                  <p className="text-gray-600 text-sm leading-relaxed mb-6">Silas House is a retreat for those who want to feel the warmth in the cool outskirts of Bandung.</p>
+                  <p className="text-gray-600 text-md leading-relaxed mb-6">Silas House is a retreat for those who want to feel the warmth in the cool outskirts of Bandung.</p>
 
                   <div className="border-t border-gray-200 my-4" />
 
                   {/* Dates */}
                   <div className="flex justify-between items-center">
                     <div>
-                      <p className="text-sm font-semibold text-gray-800 mb-1">Dates</p>
-                      <p className="text-sm text-gray-700">
+                      <p className="text-md font-semibold text-gray-800 mb-1">Dates</p>
+                      <p className="text-md text-gray-700">
                         {`${dateRange[0].startDate?.toLocaleDateString("en-GB", {
                           day: "2-digit",
                           month: "short",
@@ -359,7 +394,7 @@ export default function ReservePage() {
                         })}`}
                       </p>
                     </div>
-                    <button onClick={() => setShowDateModal(true)} className="bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm px-4 py-1.5 rounded-lg font-medium transition">
+                    <button onClick={() => setShowDateModal(true)} className="bg-gray-100 hover:bg-gray-200 text-gray-700 text-md px-4 py-1.5 rounded-lg font-medium transition">
                       change
                     </button>
                   </div>
@@ -369,10 +404,10 @@ export default function ReservePage() {
                   {/* Guests */}
                   <div className="flex justify-between items-center">
                     <div>
-                      <p className="text-sm font-semibold text-gray-800 mb-1">Guests</p>
-                      <p className="text-sm text-gray-700">{guests} Guests</p>
+                      <p className="text-md font-semibold text-gray-800 mb-1">Guests</p>
+                      <p className="text-md text-gray-700">{guests} Guests</p>
                     </div>
-                    <button onClick={() => setShowGuestModal(true)} className="bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm px-4 py-1.5 rounded-lg font-medium transition">
+                    <button onClick={() => setShowGuestModal(true)} className="bg-gray-100 hover:bg-gray-200 text-gray-700 text-md px-4 py-1.5 rounded-lg font-medium transition">
                       change
                     </button>
                   </div>
@@ -381,22 +416,28 @@ export default function ReservePage() {
 
                   {/* Price */}
                   <div className="flex justify-between items-center">
-                    <span className="text-base font-bold text-gray-900">Price</span>
-                    <span className="text-base font-bold text-gray-900">Rp12.500.000</span>
+                    <span className="text-lg font-bold text-gray-900">Price</span>
+                    <span className="text-lg font-bold text-gray-900">Rp12.500.000</span>
                   </div>
+                  <div className="border-t border-gray-200 my-4" />
                 </div>
               </div>
+              <div className="sticky bottom-0 bg-[#FCFBF7] pt-4 pb-4">
+                {/* STEP INDICATOR */}
+                <div className="flex gap-2 mb-3">
+                  {[1, 2, 3].map((step) => (
+                    <div key={step} className={`h-[4px] flex-1 rounded-full transition-colors duration-300 ${mobileStep >= step ? "bg-[#7A3E2C]" : "bg-gray-300"}`} />
+                  ))}
+                </div>
 
-              {/* FIXED BOTTOM BUTTON */}
-              <div className="sticky bottom-0 bg-[#FCFBF7] pt-4 pb-6">
-                <button onClick={() => setMobileStep(2)} className="w-full bg-[#7A3E2C] text-white py-3 rounded-lg text-lg font-medium">
+                <button onClick={() => setMobileStep(2)} className="w-full cursor-pointer bg-[#7A3E2C] text-white py-3 rounded-lg text-lg font-medium">
                   next
                 </button>
               </div>
             </div>
           )}
           {mobileStep === 2 && (
-            <div className="md:hidden min-h-screen flex flex-col">
+            <div className={`${showCard || showVa || showGopay ? "hidden" : "block"} md:hidden min-h-screen flex flex-col`}>
               {/* ===== CONTENT ===== */}
               <div className="flex-1 overflow-y-auto space-y-6 pb-32">
                 <div className="space-y-6">
@@ -438,41 +479,6 @@ export default function ReservePage() {
                           <div className={`w-[18px] h-[18px] rounded-full border ${selected === "card" ? "bg-black border-black" : "border-gray-400"}`} />
                         </div>
 
-                        {/* === CARD FORM === */}
-                        {selected === "card" && (
-                          <div className="mb-6 border-2 border-gray-200 rounded-xl p-6">
-                            <h3 className="text-sm font-semibold text-gray-700 mb-3">Card information</h3>
-
-                            <div className="space-y-3">
-                              <input type="text" placeholder="Card number" className="w-full border border-gray-300 rounded-lg px-4 py-3" />
-                              <div className="flex gap-3">
-                                <input type="text" placeholder="Expiration" className="w-1/2 border border-gray-300 rounded-lg px-4 py-3" />
-                                <input type="text" placeholder="CVV" className="w-1/2 border border-gray-300 rounded-lg px-4 py-3" />
-                              </div>
-                            </div>
-
-                            <h3 className="text-sm font-semibold text-gray-700 mt-6 mb-3">Billing address</h3>
-
-                            <div className="space-y-3">
-                              <input type="text" placeholder="Street address" className="w-full border border-gray-300 rounded-lg px-4 py-3" />
-                              <input type="text" placeholder="Apt or suite number" className="w-full border border-gray-300 rounded-lg px-4 py-3" />
-                              <div className="flex gap-3">
-                                <input type="text" placeholder="City" className="w-1/2 border border-gray-300 rounded-lg px-4 py-3" />
-                                <input type="text" placeholder="State" className="w-1/2 border border-gray-300 rounded-lg px-4 py-3" />
-                              </div>
-                              <div className="flex gap-3">
-                                <input type="text" placeholder="ZIP code" className="w-1/2 border border-gray-300 rounded-lg px-4 py-3" />
-                                <select className="w-1/2 border border-gray-300 rounded-lg px-4 py-3" defaultValue="Indonesia">
-                                  <option>Indonesia</option>
-                                  <option>Malaysia</option>
-                                  <option>Singapore</option>
-                                  <option>Other</option>
-                                </select>
-                              </div>
-                            </div>
-                          </div>
-                        )}
-
                         {/* === GOPAY === */}
                         <div onClick={() => handlePaymentSelect("gopay")} className="flex justify-between items-center border-t border-gray-200 py-4 cursor-pointer">
                           <div className="flex items-center gap-3">
@@ -492,7 +498,7 @@ export default function ReservePage() {
                             <div className={`w-[18px] h-[18px] rounded-full border ${selected === "va" ? "bg-black border-black" : "border-gray-400"}`} />
                           </div>
 
-                          {selected === "va" && (
+                          {selected === "va" && showVa && (
                             <div className="mt-2 space-y-2 pl-8">
                               {[
                                 { id: "bca", name: "Bank Central Asia", src: "/images/bca.png" },
@@ -513,25 +519,364 @@ export default function ReservePage() {
                       </>
                     )}
                   </div>
+                </div>
+              </div>
+              {formPaymentMethod ? (
+                <div className="sticky bottom-0 bg-[#FCFBF7] pt-4 pb-4">
+                  {/* ACTION BUTTON */}
+                  <div className="flex gap-30">
+                    {/* BACK */}
+                    <button onClick={() => setMobileStep(3)} className="cursor-pointer flex-1 border border-gray-300 py-3 rounded-lg text-lg font-medium text-gray-700">
+                      back
+                    </button>
 
-                  {/* === STEP 2 === */}
-                  <div className="rounded-2xl p-6 border-2 border-gray-200 shadow-md">
-                    <p className="text-[18px] font-semibold">
-                      <span className="mr-2">2.</span>Review your reservations
-                    </p>
+                    {/* NEXT */}
+                    <button onClick={handlePayment} disabled={!selected} className={`cursor-pointer flex-1 py-3 rounded-lg text-lg font-medium ${selected ? "bg-[#7A3E2C] text-white" : "bg-gray-200 text-gray-400"}`}>
+                      next
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="sticky bottom-0 bg-[#FCFBF7] pt-4 pb-4">
+                  {/* STEP INDICATOR */}
+                  <div className="flex gap-2 mb-3">
+                    {[1, 2, 3].map((step) => (
+                      <div key={step} className={`h-[4px] flex-1 rounded-full transition-colors duration-300 ${mobileStep >= step ? "bg-[#7A3E2C]" : "bg-gray-300"}`} />
+                    ))}
+                  </div>
+
+                  {/* ACTION BUTTON */}
+                  <div className="flex gap-3">
+                    {/* BACK */}
+                    <button onClick={() => setMobileStep((prev) => Math.max(prev - 1, 1))} className="cursor-pointer flex-1 border border-gray-300 py-3 rounded-lg text-lg font-medium text-gray-700">
+                      back
+                    </button>
+
+                    {/* NEXT */}
+                    <button onClick={handlePayment} disabled={!selected} className={`cursor-pointer flex-1 py-3 rounded-lg text-lg font-medium ${selected ? "bg-[#7A3E2C] text-white" : "bg-gray-200 text-gray-400"}`}>
+                      next
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+          {/* === CARD FORM === */}
+          {showCard && (
+            <div className="md:hidden min-h-screen flex flex-col bg-[#FCFBF7]">
+              <div className="flex-1 ">
+                <h3 className="text-sm font-semibold text-gray-700 mb-3">Card information</h3>
+
+                <div className="space-y-3">
+                  <input type="text" placeholder="Card number" className="w-full border border-gray-300 rounded-lg px-4 py-3" />
+                  <div className="flex gap-3">
+                    <input type="text" placeholder="Expiration" className="w-1/2 border border-gray-300 rounded-lg px-4 py-3" />
+                    <input type="text" placeholder="CVV" className="w-1/2 border border-gray-300 rounded-lg px-4 py-3" />
+                  </div>
+                </div>
+
+                <h3 className="text-sm font-semibold text-gray-700 mt-6 mb-3">Billing address</h3>
+
+                <div className="space-y-3">
+                  <input type="text" placeholder="Street address" className="w-full border border-gray-300 rounded-lg px-4 py-3" />
+                  <input type="text" placeholder="Apt or suite number" className="w-full border border-gray-300 rounded-lg px-4 py-3" />
+                  <div className="flex gap-3">
+                    <input type="text" placeholder="City" className="w-1/2 border border-gray-300 rounded-lg px-4 py-3" />
+                    <input type="text" placeholder="State" className="w-1/2 border border-gray-300 rounded-lg px-4 py-3" />
+                  </div>
+                  <div className="flex gap-3">
+                    <input type="text" placeholder="ZIP code" className="w-1/2 border border-gray-300 rounded-lg px-4 py-3" />
+                    <select className="w-1/2 border border-gray-300 rounded-lg px-4 py-3" defaultValue="Indonesia">
+                      <option>Indonesia</option>
+                      <option>Malaysia</option>
+                      <option>Singapore</option>
+                      <option>Other</option>
+                    </select>
                   </div>
                 </div>
               </div>
+              <div className="sticky bottom-0 bg-[#FCFBF7] pt-4 pb-4">
+                <div className="flex gap-30">
+                  {/* BACK */}
+                  <button onClick={() => setShowCard(false)} className="flex-1 cursor-pointer border border-gray-300 py-3 rounded-lg text-lg font-medium text-gray-700">
+                    cancel
+                  </button>
 
-              {/* ===== BOTTOM ACTION ===== */}
-              <div className="sticky bottom-0 border-t py-4 flex gap-3">
-                <button onClick={() => setMobileStep(1)} className="flex-1 border py-3 rounded-lg">
-                  back
-                </button>
+                  {/* NEXT */}
+                  <button
+                    onClick={() => {
+                      handleNext();
+                      setShowCard(false);
+                    }}
+                    disabled={!selected}
+                    className={`cursor-pointer flex-1 py-3 rounded-lg text-lg font-medium ${selected ? "bg-[#7A3E2C] text-white" : "bg-gray-200 text-gray-400"}`}
+                  >
+                    next
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+          {showGopay && (
+            <div className="md:hidden min-h-screen flex flex-col bg-[#FCFBF7]">
+              <div className="flex-1 ">
+                <h3 className="text-xl font-semibold text-gray-700 mb-3">Gopay Number</h3>
 
-                <button onClick={handleNext} disabled={!selected} className={`flex-1 py-3 rounded-lg font-medium ${selected ? "bg-[#7A3E2C] text-white" : "bg-gray-200 text-gray-400"}`}>
-                  next
+                <div className="space-y-3">
+                  <input type="text" placeholder="Input your GoPay number" value={gopayNumber} onChange={(e) => setGopayNumber(e.target.value)} className="w-full border border-gray-300 rounded-lg px-4 py-3" />
+                </div>
+              </div>
+              <div className="sticky bottom-0 bg-[#FCFBF7] pt-4 pb-4">
+                <div className="flex gap-30">
+                  {/* BACK */}
+                  <button onClick={() => setShowGopay(false)} className="flex-1 cursor-pointer border border-gray-300 py-3 rounded-lg text-lg font-medium text-gray-700">
+                    cancel
+                  </button>
+
+                  {/* NEXT */}
+                  <button
+                    onClick={() => {
+                      handleNext();
+                      setShowGopay(false);
+                    }}
+                    disabled={!selected}
+                    className={`cursor-pointer flex-1 py-3 rounded-lg text-lg font-medium ${selected ? "bg-[#7A3E2C] text-white" : "bg-gray-200 text-gray-400"}`}
+                  >
+                    next
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+          {showVa && (
+            <div className="md:hidden min-h-screen flex flex-col bg-[#FCFBF7]">
+              <div className="flex-1 mt-[6px]">
+                {[
+                  { id: "bca", name: "Bank Central Asia", src: "/images/bca.png" },
+                  { id: "mandiri", name: "Bank Mandiri", src: "/images/mandiri.png" },
+                  { id: "bni", name: "Bank Negara Indonesia", src: "/images/bni.png" },
+                ].map((bank) => (
+                  <div key={bank.id} className="border border-gray-300 rounded-xl mb-3">
+                    <div className=" flex justify-between items-center p-7 ursor-pointer hover:bg-gray-50 rounded-xl transition" onClick={() => handleBankSelect(bank.id)}>
+                      {/* Logo + Nama Bank */}
+                      <div className="flex items-center gap-4">
+                        <div className="w-[60px] flex justify-center">
+                          <Image src={bank.src} alt={bank.name} width={50} height={22} className="object-contain" />
+                        </div>
+                        <span className="text-gray-800 font-medium text-[15px] leading-[1.4]">{bank.name}</span>
+                      </div>
+
+                      {/* Radio Button */}
+                      <div className={`w-[18px] h-[18px] rounded-full border transition ${selectedBank === bank.id ? "bg-black border-black" : "border-gray-400"}`}></div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="sticky bottom-0 bg-[#FCFBF7] pt-4 pb-4">
+                <div className="flex gap-30">
+                  {/* BACK */}
+                  <button onClick={() => setShowVa(false)} className="flex-1 cursor-pointer border border-gray-300 py-3 rounded-lg text-lg font-medium text-gray-700">
+                    cancel
+                  </button>
+
+                  {/* NEXT */}
+                  <button
+                    onClick={() => {
+                      handleNext();
+                      setShowVa(false);
+                    }}
+                    disabled={!selected}
+                    className={`cursor-pointer flex-1 py-3 rounded-lg text-lg font-medium ${selected ? "bg-[#7A3E2C] text-white" : "bg-gray-200 text-gray-400"}`}
+                  >
+                    next
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+          {mobileStep === 3 && (
+            <div className={`${showPaymentMethod ? "hidden" : "block"} md:hidden  flex flex-col`}>
+              <div className="flex-1 pb-28">
+                <h1 className="font-semibold text-xl pb-3">Confirm and pay</h1>
+
+                <div className="shadow-md rounded-2xl border border-gray-300 p-6 font-secondary text-gray-800">
+                  {/* Header Villa */}
+                  <div className="flex items-start gap-6 mb-4">
+                    <div className="w-30 h-30 relative rounded-2xl overflow-hidden flex-shrink-0">
+                      <Image src="/images/villa-1.jpg" alt="Silas House" fill className="object-cover" />
+                    </div>
+                    <div>
+                      <h3 className="text-3xl font-semibold text-gray-900 leading-tight">Silas House</h3>
+                      <div className="flex items-center gap-2 text-gray-500 text-xs mt-1">
+                        <MapPin size={12} />
+                        <span>Setiabudi, Bandung</span>
+                      </div>
+                      <div className="flex items-center gap-1 text-lg text-gray-700 mt-8">
+                        <Star className="w-4 h-4 fill-black text-black" />
+                        <span className="font-medium">4.9</span>
+                        <span className="text-gray-500">(43)</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Description */}
+                  <p className="text-gray-600 text-md leading-relaxed mb-6">Silas House is a retreat for those who want to feel the warmth in the cool outskirts of Bandung.</p>
+
+                  <div className="border-t border-gray-200 my-4" />
+
+                  {/* Dates */}
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <p className="text-md font-semibold text-gray-800 mb-1">Dates</p>
+                      <p className="text-md text-gray-700">
+                        {`${dateRange[0].startDate?.toLocaleDateString("en-GB", {
+                          day: "2-digit",
+                          month: "short",
+                        })} - ${dateRange[0].endDate?.toLocaleDateString("en-GB", {
+                          day: "2-digit",
+                          month: "short",
+                          year: "numeric",
+                        })}`}
+                      </p>
+                    </div>
+                    <button onClick={() => setShowDateModal(true)} className="bg-gray-100 hover:bg-gray-200 text-gray-700 text-md px-4 py-1.5 rounded-lg font-medium transition">
+                      change
+                    </button>
+                  </div>
+
+                  <div className="border-t border-gray-200 my-4" />
+
+                  {/* Guests */}
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <p className="text-md font-semibold text-gray-800 mb-1">Guests</p>
+                      <p className="text-md text-gray-700">{guests} Guests</p>
+                    </div>
+                    <button onClick={() => setShowGuestModal(true)} className="bg-gray-100 hover:bg-gray-200 text-gray-700 text-md px-4 py-1.5 rounded-lg font-medium transition">
+                      change
+                    </button>
+                  </div>
+
+                  <div className="border-t border-gray-200 my-4" />
+
+                  {/* Price */}
+                  <div className="flex justify-between items-center">
+                    <span className="text-lg font-bold text-gray-900">Price</span>
+                    <span className="text-lg font-bold text-gray-900">Rp12.500.000</span>
+                  </div>
+                </div>
+                <button onClick={handleChangePaymentMethod} className="mt-3 w-full cursor-pointer shadow-md rounded-2xl px-6 py-4 border-2 border-gray-200">
+                  <div className="cursor-pointer text-[20px] font-semibold mb-2 flex justify-between items-center">
+                    <span className="mr-2">Payment method</span>
+                  </div>
+
+                  {selected === "card" && (
+                    <>
+                      <div className="flex justify-between">
+                        {/* Kiri: Ikon + Teks */}
+                        <div className="flex items-center gap-4">
+                          <div className="flex items-center justify-center">
+                            <CreditCard className="w-5 h-5 text-gray-800" />
+                          </div>
+                          <span className="text-lg font-medium text-gray-700">Credit or debit card</span>
+                        </div>
+
+                        {/* Kanan: Panah */}
+                        <svg className="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                      </div>
+                      <div className="flex items-center gap-2 ml-8">
+                        <Image src="/images/mastercard.png" alt="MasterCard" width={22} height={18} />
+                        <Image src="/images/visa.png" alt="Visa" width={35} height={12} />
+                      </div>
+                    </>
+                  )}
+
+                  {selected === "gopay" && (
+                    <>
+                      <div className="flex justify-between">
+                        {/* Kiri: Ikon + Teks */}
+                        <div className="flex items-center gap-4">
+                          <div className="flex items-center justify-center">
+                            <Image src="/images/gopay.png" alt="GoPay" width={26} height={26} />
+                          </div>
+                          <span className="text-lg font-medium text-gray-700">GoPay</span>
+                        </div>
+                        {/* Kanan: Panah */}
+                        <svg className="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                      </div>
+                      <div className="flex items-center gap-2 ml-8">
+                        <span className="mx-3">{gopayNumber}</span>
+                      </div>
+                    </>
+                  )}
+
+                  {selected === "va" && selectedBankData && (
+                    <>
+                      <div className="flex justify-between">
+                        {/* Kiri: Ikon + Teks */}
+                        <div className="flex items-center gap-4">
+                          <div className="flex items-center justify-center">
+                            <CreditCard className="w-5 h-5 text-gray-800" />
+                          </div>
+                          <span className="text-lg font-medium text-gray-700">Credit or debit card</span>
+                        </div>
+
+                        {/* Kanan: Panah */}
+                        <svg className="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                      </div>
+                      <div className="flex items-center gap-2 ml-8">
+                        <Image src={selectedBankData.src} alt={selectedBankData.name} width={26} height={26} />
+                        <span className="text-sm text-gray-700">{selectedBankData.name}</span>
+                      </div>
+                    </>
+                  )}
                 </button>
+                <div className="border-t border-gray-200 my-5" />
+                <div className="flex justify-between items-center">
+                  <div>
+                    <p className="text-[17px] font-semibold text-gray-800 mb-1">Price details</p>
+                    <p className="text-[14px] text-gray-700">2 nights x Rp6.250.000</p>
+                  </div>
+                  <span className="text-md font-bold text-gray-900">Rp12.500.000</span>
+                </div>
+
+                <div className="border-t border-gray-200 my-2" />
+
+                {/* Price */}
+                <div className="flex justify-between items-center">
+                  <span className="text-2xl font-bold text-gray-900">Total</span>
+                  <span className="text-2xl font-bold text-gray-900">Rp12.500.000</span>
+                </div>
+              </div>
+
+              {/* BOTTOM */}
+              <div className="sticky bottom-0 bg-[#FCFBF7] pt-4 pb-4">
+                {/* STEP INDICATOR */}
+                <div className="flex gap-2 mb-3">
+                  {[1, 2, 3].map((step) => (
+                    <div key={step} className={`h-[4px] flex-1 rounded-full transition-colors duration-300 ${mobileStep >= step ? "bg-[#7A3E2C]" : "bg-gray-300"}`} />
+                  ))}
+                </div>
+                <div className="flex gap-3">
+                  <button
+                    onClick={() => {
+                      setMobileStep(2);
+                      setConfirmed(false);
+                      setFormPaymentMethod(false);
+                    }}
+                    className="flex-1 text-lg border py-3 rounded-lg"
+                  >
+                    back
+                  </button>
+
+                  <button className="flex-1 bg-[#7A3E2C] text-lg text-white py-3 rounded-lg">make reservation</button>
+                </div>
               </div>
             </div>
           )}
