@@ -20,6 +20,7 @@ import { DateRange, Range } from "react-date-range";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import { FiMinus, FiPlus } from "react-icons/fi";
+import { useRouter } from "next/navigation";
 
 type Villa = (typeof villas)[number];
 
@@ -36,6 +37,7 @@ export default function StaysDetail({ villa, date, setDate }: DetailProps) {
     // state check-in & check-out
     const [checkIn, setCheckIn] = useState<Date | undefined>(undefined);
     const [checkOut, setCheckOut] = useState<Date | undefined>(undefined);
+    const router = useRouter();
 
     // state visual kalender
     const [dateRange, setDateRange] = useState<Range[]>([
@@ -139,6 +141,10 @@ export default function StaysDetail({ villa, date, setDate }: DetailProps) {
 
       return matches;
     }
+    const handleNext = () => {
+      localStorage.setItem("reserveType", "stay");
+      router.push(`/houses/villa/${villa.id}/reserve?tab=stay`);
+    };
     const formatLabelDate = (date: Date | null) => {
       if (!date) return "Select dates";
       return date.toLocaleDateString("en-US", {
@@ -355,7 +361,7 @@ export default function StaysDetail({ villa, date, setDate }: DetailProps) {
             <Card
               className={`
                 fixed bottom-0 left-0 right-0
-                z-[9999]   /* NAIKKAN */
+                z-9999
                 bg-[#fcfbf7]
                 border-t border-[#E7E6E2]
                 shadow-[0_-8px_30px_rgba(0,0,0,0.12)]
@@ -456,9 +462,9 @@ export default function StaysDetail({ villa, date, setDate }: DetailProps) {
                       cancel
                     </button>
 
-                    <Link href={`/houses/villa/${villa.id}/reserve`}>
-                      <Button className="bg-[#7A3E2C] hover:bg-[#693424] text-white px-10 py-5 rounded-xl text-lg">next</Button>
-                    </Link>
+                    <Button onClick={handleNext} className="bg-[#7A3E2C] hover:bg-[#693424] text-lg text-white px-10 py-5 rounded-xl">
+                      next
+                    </Button>
                   </div>
                 </div>
               )}
@@ -468,14 +474,8 @@ export default function StaysDetail({ villa, date, setDate }: DetailProps) {
 
         {/* MODAL KALENDER RANGE */}
         {showDatePicker && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/30"
-            onClick={() => setShowDatePicker(false)} // klik luar → tutup
-          >
-            <div
-              className="bg-[#FCFBF7] rounded-2xl shadow-xl border border-gray-200 p-6"
-              onClick={(e) => e.stopPropagation()} // blok klik di dalam modal
-            >
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30" onClick={() => setShowDatePicker(false)}>
+            <div className="bg-[#FCFBF7] rounded-2xl shadow-xl border border-gray-200 p-6" onClick={(e) => e.stopPropagation()}>
               <DateRange
                 ranges={[
                   {

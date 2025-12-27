@@ -359,9 +359,9 @@ export default function WeddingDetail({ villa, date, setDate }: DetailProps) {
                 <div className={`${openSheet ? "block  h-1.5" : "hidden"} w-12 justify-center items-center mx-auto rounded-full bg-gray-300`} />
               </div>
               {/* COLLAPSED */}
-              <div className="justify-center items-center " onClick={() => setOpenSheet(true)}>
+              <div className="justify-center items-center ">
                 {!openSheet && (
-                  <div className="flex items-center justify-between px-6 pb-4" onClick={() => setOpenSheet(true)}>
+                  <div className="flex items-center justify-between px-6 pb-4">
                     <div>
                       <p className="text-lg font-primary w-3/4 text-black">Booking availlable via direct request.</p>
                     </div>

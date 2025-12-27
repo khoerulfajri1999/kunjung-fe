@@ -282,7 +282,6 @@ export default function ReservePage() {
               <div className="border-t border-gray-200 my-4"></div>
 
               {/* Dates Section */}
-              {/* Dates Section */}
               <div className="flex justify-between items-center border-gray-200">
                 <div>
                   <p className="text-[15px] font-semibold text-gray-800 mb-1">Dates</p>

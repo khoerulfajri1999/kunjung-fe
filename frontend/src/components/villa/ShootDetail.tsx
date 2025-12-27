@@ -16,10 +16,11 @@ import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import { FiMinus, FiPlus } from "react-icons/fi";
 import { addDays, format } from "date-fns";
+import { useRouter } from "next/navigation";
 
 type Villa = (typeof villas)[number];
 
-type ShootType = "instacation" | "session-morning" | "session-afternoon" | "session-fullday";
+type ShootType = "instacation" | "session-morning" | "session-afternoon" | "session-fullday" | undefined;
 
 interface DetailProps {
   villa: Villa;
@@ -37,11 +38,13 @@ export default function ShootDetail({ villa, date, setDate }: DetailProps) {
   // crew
   const [showCrewModal, setShowCrewModal] = useState(false);
   const [openSheet, setOpenSheet] = useState(false);
-  const [crew, setCrew] = useState<number>(12);
+  // const [crew, setCrew] = useState<number>(12);
+  const [crew, setCrew] = useState<number | undefined>(undefined);
 
   // type of shoot
   const [showTypeModal, setShowTypeModal] = useState(false);
-  const [shootType, setShootType] = useState<ShootType>("instacation");
+  // const [shootType, setShootType] = useState<ShootType>("instacation");
+  const [shootType, setShootType] = useState<ShootType>(undefined);
   const [openShootSection, setOpenShootSection] = useState<"instacation" | "session">("instacation");
 
   const isSessionShoot = shootType === "session-morning" || shootType === "session-afternoon" || shootType === "session-fullday";
@@ -51,28 +54,7 @@ export default function ShootDetail({ villa, date, setDate }: DetailProps) {
   const tomorrow = addDays(today, 1);
   const weekendStart = addDays(today, 1);
   const weekendEnd = addDays(today, 2);
-
-  const formatDateRangeText = () => {
-    // 🔹 Kalau SESSION SHOOT → pakai single date text (mirip When)
-    if (isSessionShoot) {
-      if (!date) return "Select dates";
-      return format(date, "dd MMM yyyy");
-    }
-
-    // 🔹 Kalau Instacation → pakai range seperti sebelumnya
-    if (!checkIn || !checkOut) return "Add Dates";
-
-    const startStr = checkIn.toLocaleDateString("en-GB", {
-      day: "2-digit",
-      month: "short",
-    });
-    const endStr = checkOut.toLocaleDateString("en-GB", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-    });
-    return `${startStr} - ${endStr}`;
-  };
+  const router = useRouter();
 
   const handleDateChange = (item: any) => {
     const sel = item.selection as Range;
@@ -111,6 +93,9 @@ export default function ShootDetail({ villa, date, setDate }: DetailProps) {
   };
 
   const getShootTypeLabel = () => {
+    // 📱 MOBILE → kosong kalau belum pilih
+    if (isMobile && !shootType) return "";
+
     switch (shootType) {
       case "instacation":
         return "Instacation";
@@ -121,8 +106,30 @@ export default function ShootDetail({ villa, date, setDate }: DetailProps) {
       case "session-fullday":
         return "Session shoot – Full day";
       default:
-        return "instacation";
+        // 🖥️ DESKTOP fallback
+        return isMobile ? "" : "Instacation";
     }
+  };
+
+  const handleNext = () => {
+    localStorage.setItem("reserveType", "shoot");
+
+    if (date) {
+      localStorage.setItem("reserveDate", date.toISOString());
+    }
+
+    localStorage.setItem(
+      "reserveVilla",
+      JSON.stringify({
+        id: villa.id,
+        name: villa.name,
+        address: villa.address,
+        descImages: villa.descImages?.[0],
+        weekdayPrice: villa.weekdayPrice,
+      })
+    );
+
+    router.push(`/houses/villa/${villa.id}/reserve?tab=shoot`);
   };
 
   // handler pilih single date (SESSION SHOOT) – sama konsep dengan WHEN
@@ -146,14 +153,39 @@ export default function ShootDetail({ villa, date, setDate }: DetailProps) {
 
     return matches;
   };
-  const formatLabelDate = (date: Date | null) => {
-    if (!date) return "Select dates";
-    return date.toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-    });
-  };
   const isMobile = useMediaQuery("(max-width: 767px)");
+
+  const formatDateRangeText = () => {
+    // 🔹 Kalau SESSION SHOOT → pakai single date text (mirip When)
+    if (isSessionShoot) {
+      if (!date) return isMobile ? "" : "Select dates";
+      return format(date, "dd MMM yyyy");
+    }
+
+    // 🔹 INSTACATION
+    if (!checkIn || !checkOut) {
+      return isMobile ? "" : "Add Dates";
+    }
+
+    const startStr = checkIn.toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "short",
+    });
+    const endStr = checkOut.toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+    return `${startStr} - ${endStr}`;
+  };
+
+  const getCrewLabel = () => {
+    if (isMobile && !crew) return "";
+
+    if (!crew) return "Add crew";
+
+    return `${crew} person`;
+  };
 
   return (
     <>
@@ -274,8 +306,6 @@ export default function ShootDetail({ villa, date, setDate }: DetailProps) {
               className="
                     mt-5
                     md:rounded-md md:border md:inline-block md:p-4
-
-                    /* MOBILE FULLSCREEN */
                     inset-0 z-40
                     md:static md:inset-auto md:z-auto md:bg-transparent
                 "
@@ -328,7 +358,7 @@ export default function ShootDetail({ villa, date, setDate }: DetailProps) {
               <div className="flex justify-between items-center px-4 py-4 border-b border-gray-200">
                 <div className="flex flex-col">
                   <span className="text-[11px] font-secondary text-gray-500 uppercase tracking-wide">Crew</span>
-                  <span className="text-[14px] font-secondary text-[#2D2A29]">{crew} person</span>
+                  <span className="text-[14px] font-secondary text-[#2D2A29]">{getCrewLabel()}</span>
                 </div>
                 <button className="text-[12px] font-secondary text-[#7A3E2C] bg-[#EDE5DD] rounded-md px-3 py-1" onClick={() => setShowCrewModal(true)}>
                   change
@@ -359,7 +389,7 @@ export default function ShootDetail({ villa, date, setDate }: DetailProps) {
           <Card
             className={`
                 fixed bottom-0 left-0 right-0
-                z-50
+                z-2222
                 bg-[#fcfbf7]
                 border-t border-[#E7E6E2]
                 shadow-[0_-8px_30px_rgba(0,0,0,0.12)]
@@ -474,9 +504,9 @@ export default function ShootDetail({ villa, date, setDate }: DetailProps) {
                     cancel
                   </button>
 
-                  <Link href={`/houses/villa/${villa.id}/reserve`}>
-                    <Button className="bg-[#7A3E2C] hover:bg-[#693424] text-lg text-white px-10 py-5 rounded-xl">next</Button>
-                  </Link>
+                  <Button onClick={handleNext} className="bg-[#7A3E2C] hover:bg-[#693424] text-lg text-white px-10 py-5 rounded-xl">
+                    next
+                  </Button>
                 </div>
               </div>
             )}
@@ -488,7 +518,7 @@ export default function ShootDetail({ villa, date, setDate }: DetailProps) {
 
       {/* 1) INSTACATION → RANGE (seperti sebelumnya) */}
       {showDatePicker && !isSessionShoot && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30" onClick={() => setShowDatePicker(false)}>
+        <div className="fixed inset-0 z-3333 flex items-center justify-center bg-black/30" onClick={() => setShowDatePicker(false)}>
           <div className="bg-[#FCFBF7] rounded-2xl shadow-xl border border-gray-200 p-6" onClick={(e) => e.stopPropagation()}>
             <DateRange
               ranges={[
@@ -511,7 +541,7 @@ export default function ShootDetail({ villa, date, setDate }: DetailProps) {
 
       {/* 2) SESSION SHOOT → SINGLE DATE POPUP (layout seperti WHEN) */}
       {showDatePicker && isSessionShoot && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30" onClick={() => setShowDatePicker(false)}>
+        <div className="fixed inset-0 z-3333 flex items-center justify-center bg-black/30" onClick={() => setShowDatePicker(false)}>
           <div className="bg-[#FCFBF7] rounded-2xl shadow-xl border border-gray-200 p-0" onClick={(e) => e.stopPropagation()}>
             <div
               className="
@@ -554,7 +584,15 @@ export default function ShootDetail({ villa, date, setDate }: DetailProps) {
 
               {/* RIGHT CALENDAR (single date) */}
               <div className="flex-1 bg-white p-5">
-                <Calendar mode="single" selected={date} onSelect={(n) => applySingleDate(n)} className="rounded-md border w-full" />
+                <Calendar
+                  mode="single"
+                  selected={date}
+                  onSelect={(n) => {
+                    if (!n) return;
+                    applySingleDate(n);
+                  }}
+                  className="rounded-md border w-full"
+                />
               </div>
             </div>
           </div>
@@ -563,16 +601,16 @@ export default function ShootDetail({ villa, date, setDate }: DetailProps) {
 
       {/* CREW MODAL – sama dengan GuestModal style */}
       {showCrewModal && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black/40 z-50" onClick={() => setShowCrewModal(false)}>
+        <div className="fixed inset-0 flex items-center justify-center bg-black/40 z-3333" onClick={() => setShowCrewModal(false)}>
           <div onClick={(e) => e.stopPropagation()} className="bg-[#FCFBF7] rounded-3xl shadow-md border border-gray-200 px-8 py-6 w-[340px] sm:w-[380px] font-secondary text-gray-800">
             <div className="flex justify-between items-center mb-2">
               <p className="text-[15px] font-medium text-gray-800">Add Crew</p>
               <div className="flex items-center gap-4 text-gray-600">
-                <button onClick={() => setCrew(Math.max(0, crew - 1))} disabled={crew === 0} className="text-[15px] hover:text-gray-800 disabled:opacity-40 transition">
+                <button onClick={() => setCrew((prev) => Math.max(0, (prev ?? 0) - 1))} disabled={crew === 0} className="text-[15px] hover:text-gray-800 disabled:opacity-40 transition">
                   <FiMinus size={14} />
                 </button>
                 <span className="text-[15px] w-3 text-center">{crew}</span>
-                <button onClick={() => setCrew(crew + 1)} className="text-[15px] hover:text-gray-800 transition">
+                <button onClick={() => setCrew((prev) => (prev ?? 0) + 1)} className="text-[15px] hover:text-gray-800 transition">
                   <FiPlus size={14} />
                 </button>
               </div>
@@ -584,7 +622,7 @@ export default function ShootDetail({ villa, date, setDate }: DetailProps) {
 
       {/* TYPE OF SHOOT MODAL – dengan dropdown Session shoot & tombol select */}
       {showTypeModal && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black/40 z-50" onClick={() => setShowTypeModal(false)}>
+        <div className="fixed inset-0 flex items-center justify-center bg-black/40 z-3333" onClick={() => setShowTypeModal(false)}>
           <div onClick={(e) => e.stopPropagation()} className="bg-[#FCFBF7] rounded-3xl shadow-md border border-gray-200 px-8 py-6 w-[340px] sm:w-[380px] font-secondary text-gray-800">
             {/* Instacation row */}
             <button type="button" onClick={() => setOpenShootSection("instacation")} className="w-full text-left">
