@@ -107,7 +107,7 @@ export default function TestimoniSection() {
             </Swiper>
 
             {/* Custom Navigation */}
-            <div className="hidden md:block lex justify-center gap-6 mt-10">
+            <div className="hidden md:flex justify-center gap-6 mt-10">
                 <button className="custom-prev text-black w-10 h-10 flex items-center justify-center rounded-full">
                     <ChevronLeft className="w-5 h-5" />
                 </button>

@@ -164,7 +164,7 @@ export default function SearchBar() {
     const isSearchEnabled = isWhereFilled && isWhenFilled && isWhoFilled;
 
     return (
-      <div className="max-w-5xl mx-auto px-6 md:px-4 relative" ref={dropdownRef}>
+      <div className="max-w-5xl mx-auto px-6 md:px-10 lg:px-4 relative" ref={dropdownRef}>
         <div className="hidden md:flex items-center justify-center bg-[#FCFBF7] rounded-2xl shadow-lg border border-gray-200 overflow-hidden h-[70px] font-secondary">
           {/* versi desktop */}
           {/* Where */}
@@ -177,8 +177,8 @@ export default function SearchBar() {
               setShowGuests(false);
             }}
           >
-            <p className="text-[16px] font-medium text-gray-800">Where</p>
-            <p className="text-[16px] text-gray-400">{destination ? destination : "Select region"}</p>
+            <p className="text-[13px] md:text-[14px] lg:text-[16px] font-medium text-gray-800">Where</p>
+            <p className="text-[13px] md:text-[14px] lg:text-[16px] text-gray-400">{destination ? destination : "Select region"}</p>
           </div>
 
           <div className="hidden md:block w-px h-8 bg-gray-300" />
@@ -193,8 +193,8 @@ export default function SearchBar() {
               setShowGuests(false);
             }}
           >
-            <p className="text-[16px] font-medium text-gray-800">Check in</p>
-            <p className="text-[16px] text-gray-400">{formatLabelDate(checkInDate)}</p>
+            <p className="text-[13px] md:text-[14px] lg:text-[16px] font-medium text-gray-800">Check in</p>
+            <p className="text-[13px] md:text-[14px] lg:text-[16px] text-gray-400">{formatLabelDate(checkInDate)}</p>
           </div>
 
           <div className="hidden md:block w-px h-8 bg-gray-300" />
@@ -209,8 +209,8 @@ export default function SearchBar() {
               setShowGuests(false);
             }}
           >
-            <p className="text-[16px] font-medium text-gray-800">Check out</p>
-            <p className="text-[16px] text-gray-400">{formatLabelDate(checkOutDate)}</p>
+            <p className="text-[13px] md:text-[14px] lg:text-[16px] font-medium text-gray-800">Check out</p>
+            <p className="text-[13px] md:text-[14px] lg:text-[16px] text-gray-400">{formatLabelDate(checkOutDate)}</p>
           </div>
 
           <div className="hidden md:block w-px h-8 bg-gray-300" />
@@ -225,8 +225,8 @@ export default function SearchBar() {
               setShowCheckOut(false);
             }}
           >
-            <p className="text-[16px] font-medium text-gray-800">Who</p>
-            <p className="text-[16px] text-gray-400">{getGuestText()}</p>
+            <p className="text-[13px] md:text-[14px] lg:text-[16px] font-medium text-gray-800">Who</p>
+            <p className="text-[13px] md:text-[14px] lg:text-[16px] text-gray-400">{getGuestText()}</p>
           </div>
 
           {/* Button Search */}
@@ -405,9 +405,9 @@ export default function SearchBar() {
                             overflow-hidden flex flex-col
                         `}
                 onClick={() => {
-                  setShowWhen(true); 
-                  setShowCheckIn(true); 
-                  setShowCheckOut(false); 
+                  setShowWhen(true);
+                  setShowCheckIn(true);
+                  setShowCheckOut(false);
                   setStep("when");
                   setShowWhere(false);
                   setShowGuests(false);

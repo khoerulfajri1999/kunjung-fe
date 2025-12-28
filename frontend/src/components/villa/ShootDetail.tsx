@@ -406,13 +406,13 @@ export default function ShootDetail({ villa, date, setDate }: DetailProps) {
             {/* COLLAPSED */}
             <div className="justify-center items-center ">
               {!openSheet && (
-                <div className="flex items-center justify-between px-6 pb-4" onClick={() => setOpenSheet(true)}>
+                <div className="flex items-center justify-between px-6 pb-4">
                   <div>
                     <p className="text-xl font-primary font-semibold text-black">{villa.weekdayPrice}</p>
                     <p className="text-xs text-gray-400 italic">{formatDateRangeText()}</p>
                   </div>
 
-                  <Button className="bg-[#7A3E2C] hover:bg-[#693424] text-white px-8 py-7 rounded-xl">
+                  <Button onClick={() => setOpenSheet(true)} className="bg-[#7A3E2C] hover:bg-[#693424] text-white px-8 py-7 rounded-xl">
                     <span className="text-lg font-secondary">Reserve</span>
                   </Button>
                 </div>

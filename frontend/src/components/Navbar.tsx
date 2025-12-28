@@ -82,7 +82,7 @@ export default function Navbar() {
         {/* ================= NAVBAR ================= */}
         <header className={`fixed top-0 left-0 w-full backdrop-blur-sm bg-[#FCFBF7]/80 border-b border-gray-200 z-200 transition-transform duration-300 ${show ? "translate-y-0" : "-translate-y-full h-[73px]"}`}>
           {/* DESKTOP & MOBILE CONTAINER */}
-          <div className="relative max-w-9xl mx-auto flex items-center justify-between px-6 md:px-4 lg:px-10 h-16 lg:h-20 font-secondary">
+          <div className="relative max-w-9xl mx-auto flex items-center justify-between px-6 md:px-10 h-16 lg:h-20 font-secondary">
             {/* LEFT LOGO + TEXT (text hanya muncul di desktop) */}
             <div className="flex items-center space-x-3 lg:space-x-6">
               <Link href="/">
@@ -93,7 +93,7 @@ export default function Navbar() {
             </div>
 
             {/* CENTER MENU (HANYA DESKTOP) */}
-            <nav className="absolute left-1/2 -translate-x-1/2 hidden lg:block">
+            <nav className="absolute left-1/2 -translate-x-1/2 hidden md:block">
               <ul className="flex space-x-10 text-[16px]">
                 {menus.map((menu) => (
                   <li key={menu.name}>

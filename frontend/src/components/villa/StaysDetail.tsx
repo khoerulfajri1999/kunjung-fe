@@ -361,7 +361,7 @@ export default function StaysDetail({ villa, date, setDate }: DetailProps) {
             <Card
               className={`
                 fixed bottom-0 left-0 right-0
-                z-9999
+                z-2222
                 bg-[#fcfbf7]
                 border-t border-[#E7E6E2]
                 shadow-[0_-8px_30px_rgba(0,0,0,0.12)]
@@ -375,15 +375,15 @@ export default function StaysDetail({ villa, date, setDate }: DetailProps) {
                 <div className={`${openSheet ? "block  h-1.5" : "hidden"} w-12 justify-center items-center mx-auto rounded-full bg-gray-300`} />
               </div>
               {/* COLLAPSED */}
-              <div className="justify-center items-center " onClick={() => setOpenSheet(true)}>
+              <div className="justify-center items-center ">
                 {!openSheet && (
                   <div className="flex items-center justify-between px-6 pb-4" onClick={() => setOpenSheet(true)}>
                     <div>
                       <p className="text-xl font-primary font-semibold text-black">{villa.weekdayPrice}</p>
-                      <p className="text-md ">{checkIn && checkOut ? `${formatLabelDate(checkIn)} – ${formatLabelDate(checkOut)}` : ""}</p>
+                      <p className="text-xs text-gray-400 italic ">{checkIn && checkOut ? `${formatLabelDate(checkIn)} – ${formatLabelDate(checkOut)}` : ""}</p>
                     </div>
 
-                    <Button className="bg-[#7A3E2C] hover:bg-[#693424] text-white px-8 py-7 rounded-xl">
+                    <Button onClick={() => setOpenSheet(true)} className="bg-[#7A3E2C] hover:bg-[#693424] text-white px-8 py-7 rounded-xl">
                       <span className="text-lg font-secondary">Reserve</span>
                     </Button>
                   </div>
@@ -474,7 +474,7 @@ export default function StaysDetail({ villa, date, setDate }: DetailProps) {
 
         {/* MODAL KALENDER RANGE */}
         {showDatePicker && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30" onClick={() => setShowDatePicker(false)}>
+          <div className="fixed inset-0 z-3333 flex items-center justify-center bg-black/30" onClick={() => setShowDatePicker(false)}>
             <div className="bg-[#FCFBF7] rounded-2xl shadow-xl border border-gray-200 p-6" onClick={(e) => e.stopPropagation()}>
               <DateRange
                 ranges={[
@@ -498,7 +498,7 @@ export default function StaysDetail({ villa, date, setDate }: DetailProps) {
         {/* MODAL WHO (GUESTS) – DESIGN SEPERTI CONTOH */}
         {showGuestModal && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/30"
+            className="fixed inset-0 z-3333 flex items-center justify-center bg-black/30"
             onClick={() => setShowGuestModal(false)} // klik luar → tutup
           >
             <div
