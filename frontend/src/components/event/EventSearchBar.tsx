@@ -122,8 +122,8 @@ export default function EventSearchBar() {
             setShowEvent(false);
           }}
         >
-          <p className="text-[16px] font-medium text-gray-800">Where</p>
-          <p className="text-[15px] text-gray-400">{region || "Select region"}</p>
+          <p className="text-[14px] lg:text-[16px] font-medium text-gray-800">Where</p>
+          <p className="text-[13px] lg:text-[15px] text-gray-400">{region || "Select region"}</p>
         </div>
 
         <div className="w-px h-8 bg-gray-300" />
@@ -137,8 +137,8 @@ export default function EventSearchBar() {
             setShowEvent(false);
           }}
         >
-          <p className="text-[16px] font-medium text-gray-800">When</p>
-          <p className="text-[15px] text-gray-400">{selectedDate ? format(selectedDate, "MMMM dd, yyyy") : "Select dates"}</p>
+          <p className="text-[14px] lg:text-[16px] font-medium text-gray-800">When</p>
+          <p className="text-[13px] lg:text-[15px] text-gray-400">{selectedDate ? format(selectedDate, "MMMM dd, yyyy") : "Select dates"}</p>
         </div>
 
         <div className="w-px h-8 bg-gray-300" />
@@ -152,8 +152,8 @@ export default function EventSearchBar() {
             setShowDate(false);
           }}
         >
-          <p className="text-[16px] font-medium text-gray-800">Type of event</p>
-          <p className="text-[15px] text-gray-400">{eventType || "Add event"}</p>
+          <p className="text-[14px] lg:text-[16px] font-medium text-gray-800">Type of event</p>
+          <p className="text-[13px] lg:text-[15px] text-gray-400">{eventType || "Add event"}</p>
         </div>
 
         {/* SEARCH BUTTON */}
