@@ -3,6 +3,7 @@ import "./globals.css";
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { Suspense } from "react"; 
 import { Libre_Baskerville, Space_Grotesk } from "next/font/google";
 import ClientLayoutContent from "@/components/ClientLayoutContent";
 
@@ -29,13 +30,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${libreBaskerville.variable} ${spaceGrotesk.variable}`}
-    >
+    <html lang="en">
       <body className="antialiased bg-[#FCFBF7]">
-        {/* 👇 Komponen ini client-side, jadi aman pakai usePathname */}
-        <ClientLayoutContent>{children}</ClientLayoutContent>
+        <Suspense fallback={null}>
+          <ClientLayoutContent>{children}</ClientLayoutContent>
+        </Suspense>
       </body>
     </html>
   );
