@@ -187,8 +187,8 @@ export default function ShootSearchBar() {
               setShowShoot(false);
             }}
           >
-            <p className="text-[16px] font-medium text-gray-800">Where</p>
-            <p className="text-[15px] text-gray-400">{region || "Select region"}</p>
+            <p className="text-[14px] lg:text-[16px] font-medium text-gray-800">Where</p>
+            <p className="text-[13px] lg:text-[15px] text-gray-400">{region || "Select region"}</p>
           </div>
 
           <div className="w-px h-8 bg-gray-300" />
@@ -214,8 +214,8 @@ export default function ShootSearchBar() {
                   setShowShoot(false);
                 }}
               >
-                <p className="text-[16px] font-medium text-gray-800">Check in</p>
-                <p className="text-[15px] text-gray-400">{renderCheckInText()}</p>
+                <p className="text-[14px] lg:text-[16px] font-medium text-gray-800">Check in</p>
+                <p className="text-[13px] lg:text-[15px] text-gray-400">{renderCheckInText()}</p>
               </div>
 
               <div className="w-px h-8 bg-gray-300" />
@@ -237,8 +237,8 @@ export default function ShootSearchBar() {
                   setShowShoot(false);
                 }}
               >
-                <p className="text-[16px] font-medium text-gray-800">Check out</p>
-                <p className="text-[15px] text-gray-400">{renderCheckOutText()}</p>
+                <p className="text-[14px] lg:text-[16px] font-medium text-gray-800">Check out</p>
+                <p className="text-[13px] lg:text-[15px] text-gray-400">{renderCheckOutText()}</p>
               </div>
             </>
           ) : (
@@ -453,7 +453,6 @@ export default function ShootSearchBar() {
                         className="p-3 rounded-xl hover:bg-gray-100 cursor-pointer"
                         onClick={() => {
                           setSelectedDate(today);
-  
                         }}
                       >
                         <p className="font-semibold text-gray-800">Today</p>
@@ -464,7 +463,6 @@ export default function ShootSearchBar() {
                         className="p-3 rounded-xl hover:bg-gray-100 cursor-pointer"
                         onClick={() => {
                           setSelectedDate(tomorrow);
-
                         }}
                       >
                         <p className="font-semibold text-gray-800">Tomorrow</p>
@@ -475,7 +473,6 @@ export default function ShootSearchBar() {
                         className="p-3 rounded-xl hover:bg-gray-100 cursor-pointer"
                         onClick={() => {
                           setSelectedDate(weekendStart);
-
                         }}
                       >
                         <p className="font-semibold text-gray-800">This weekend</p>
