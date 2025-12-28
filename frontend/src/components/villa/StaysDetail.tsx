@@ -288,23 +288,23 @@ export default function StaysDetail({ villa, date, setDate }: DetailProps) {
 
           {/* RIGHT SIDE */}
           <div className="lg:col-span-1 mt-5">
-            <Card className="hidden md:block fixed md:sticky bottom-0 z-99 md:z-0 md:top-2/12 py-10 px-10 rounded-xl shadow-xl bg-[#fcfbf7] border-[#E7E6E2]">
+            <Card className="hidden md:block fixed md:sticky bottom-0 z-99 md:z-0 md:top-2/12 py-10 px-10 lg:py-5 lg:px-5 xl:py-10 xl:px-10 rounded-xl shadow-xl bg-[#fcfbf7] border-[#E7E6E2]">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-[16px] font-primary font-bold text-[#2D2A29]">Weekdays</p>
-                  <p className="font-secondary text-[18px] text-[#959290]">
+                  <p className="text-[16px] lg:text-[13px] xl:text-[16px] font-primary font-bold text-[#2D2A29]">Weekdays</p>
+                  <p className="font-secondary text-[18px] lg:text-[14px] xl:text-[18px] text-[#959290]">
                     From <span className="font-bold text-black">{villa.weekdayPrice}</span>
                   </p>
                 </div>
                 <div>
-                  <p className="text-[16px] font-primary font-bold text-[#2D2A29]">Weekends</p>
-                  <p className="font-secondary text-[18px] text-[#959290]">
+                  <p className="text-[16px] lg:text-[13px] xl:text-[16px] font-primary font-bold text-[#2D2A29]">Weekends</p>
+                  <p className="font-secondary text-[18px] lg:text-[14px] xl:text-[18px] text-[#959290]">
                     From <span className="font-bold text-black">{villa.weekdayPrice}</span>
                   </p>
                 </div>
               </div>
 
-              <p className="text-[18px] font-secondary text-gray-500 italic flex items-center justify-center gap-1">
+              <p className="text-[18px] lg:text-[14px] xl:text-[18px] font-secondary text-gray-500 italic flex items-center justify-center gap-1">
                 <BadgePercent className="w-5 h-5" />
                 Prices include all fees
               </p>
@@ -314,19 +314,19 @@ export default function StaysDetail({ villa, date, setDate }: DetailProps) {
                 {/* Dates */}
                 <div className="grid grid-cols-2 divide-x divide-gray-200 border-b border-gray-200">
                   <div className="flex flex-col p-4 bg-[#F8F7F2] border-[#E7E6E2]">
-                    <span className="font-medium font-secondary">
+                    <span className="text-sm lg:text-xs xl:text-sm font-medium font-secondary">
                       Check in <span className="text-gray-400">(Optional)</span>
                     </span>
-                    <span className="text-gray-400 font-secondary cursor-pointer" onClick={() => setShowDatePicker(true)}>
+                    <span className="text-gray-400 text-sm lg:text-xs xl:text-sm font-secondary cursor-pointer" onClick={() => setShowDatePicker(true)}>
                       {getCheckInText()}
                     </span>
                   </div>
 
                   <div className="flex flex-col p-4 bg-[#F8F7F2] border-[#E7E6E2]">
-                    <span className="font-medium font-secondary">
+                    <span className="text-sm lg:text-xs xl:text-sm font-medium font-secondary">
                       Check out <span className="text-gray-400">(Optional)</span>
                     </span>
-                    <span className="text-gray-400 font-secondary cursor-pointer" onClick={() => setShowDatePicker(true)}>
+                    <span className="text-sm lg:text-xs xl:text-sm text-gray-400 font-secondary cursor-pointer" onClick={() => setShowDatePicker(true)}>
                       {getCheckOutText()}
                     </span>
                   </div>
@@ -335,22 +335,22 @@ export default function StaysDetail({ villa, date, setDate }: DetailProps) {
                 {/* Who */}
                 <div className="flex justify-between items-center p-4 bg-[#F8F7F2] border-[#E7E6E2] cursor-pointer" onClick={() => setShowGuestModal(true)}>
                   <div className="flex flex-col">
-                    <span className="font-medium font-secondary">
+                    <span className="text-sm lg:text-xs xl:text-sm font-medium font-secondary">
                       Who <span className="text-gray-400">(Optional)</span>
                     </span>
-                    <span className="text-gray-400 font-secondary">{guests > 0 ? `${guests} Guests` : "Add Guests"}</span>
+                    <span className="text-sm lg:text-xs xl:text-sm text-gray-400 font-secondary">{guests > 0 ? `${guests} Guests` : "Add Guests"}</span>
                   </div>
                 </div>
 
                 <div className="bg-[#eee9df] px-4 py-4 font-secondary flex justify-between items-center">
-                  <p className="text-[12px] font-medium">Three Nights Weekdays</p>
-                  <p className="font-bold text-lg">{villa.totalPrice}</p>
+                  <p className="lg:text-[12px] font-medium">Three Nights Weekdays</p>
+                  <p className="font-bold text-lg lg:text-xs xl:text-lg">{villa.totalPrice}</p>
                 </div>
               </div>
 
               <Link href={`/houses/villa/${villa.id}/reserve`} className="block">
                 <Button className="w-full bg-[#7A3E2C] hover:bg-[#693424] text-white rounded-lg py-8">
-                  <span className="text-3xl font-secondary">Reserve</span>
+                  <span className="text-xl xl:text-3xl font-secondary">Reserve</span>
                 </Button>
               </Link>
 
@@ -365,7 +365,7 @@ export default function StaysDetail({ villa, date, setDate }: DetailProps) {
                 bg-[#fcfbf7]
                 border-t border-[#E7E6E2]
                 shadow-[0_-8px_30px_rgba(0,0,0,0.12)]
-                lg:hidden
+                md:hidden
                 overflow-hidden
                 ${openSheet ? "h-[92vh] rounded-t-3xl" : "h-[96px] rounded-t-2xl"}
               `}

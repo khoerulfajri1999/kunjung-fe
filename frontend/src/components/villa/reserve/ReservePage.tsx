@@ -97,7 +97,7 @@ export default function ReservePage() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-10">
           {/* VERSI DESKTOP */}
           {/* === LEFT SIDE === */}
-          <div className="hidden md:block lg:col-span-3 space-y-6">
+          <div className="hidden lg:block lg:col-span-3 space-y-6">
             {/* === STEP 1 === */}
             <div className="shadow-md rounded-2xl p-8 border-2 border-gray-200">
               <h2 className="text-[20px] font-semibold mb-6 flex justify-between items-center">
@@ -254,7 +254,7 @@ export default function ReservePage() {
           </div>
 
           {/* === RIGHT SIDE === */}
-          <div className="hidden md:block lg:col-span-2">
+          <div className="hidden lg:block lg:col-span-2">
             <div className="shadow-md rounded-2xl border border-gray-300 p-8 font-secondary text-gray-800">
               {/* Header Villa */}
               <div className="flex items-start gap-4 mb-4">
@@ -348,7 +348,7 @@ export default function ReservePage() {
           {/* VERSI MOBILE */}
           {/* Tampilan TOP */}
           {mobileStep === 1 && (
-            <div className="md:hidden min-h-screen flex flex-col bg-[#FCFBF7]">
+            <div className="lg:hidden min-h-screen flex flex-col bg-[#FCFBF7]">
               {/* CONTENT */}
               <div className="flex-1 pb-28">
                 <h1 className="font-semibold text-lg pb-3">Review and continue</h1>
@@ -436,7 +436,7 @@ export default function ReservePage() {
             </div>
           )}
           {mobileStep === 2 && (
-            <div className={`${showCard || showVa || showGopay ? "hidden" : "block"} md:hidden min-h-screen flex flex-col`}>
+            <div className={`${showCard || showVa || showGopay ? "hidden" : "block"} lg:hidden min-h-screen flex flex-col`}>
               {/* ===== CONTENT ===== */}
               <div className="flex-1 overflow-y-auto space-y-6 pb-32">
                 <div className="space-y-6">
@@ -562,7 +562,7 @@ export default function ReservePage() {
           )}
           {/* === CARD FORM === */}
           {showCard && (
-            <div className="md:hidden min-h-screen flex flex-col bg-[#FCFBF7]">
+            <div className="lg:hidden min-h-screen flex flex-col bg-[#FCFBF7]">
               <div className="flex-1 ">
                 <h3 className="text-sm font-semibold text-gray-700 mb-3">Card information</h3>
 
@@ -694,7 +694,7 @@ export default function ReservePage() {
             </div>
           )}
           {mobileStep === 3 && (
-            <div className={`${showPaymentMethod ? "hidden" : "block"} md:hidden  flex flex-col`}>
+            <div className={`${showPaymentMethod ? "hidden" : "block"} lg:hidden  flex flex-col`}>
               <div className="flex-1 pb-28">
                 <h1 className="font-semibold text-xl pb-3">Confirm and pay</h1>
 
