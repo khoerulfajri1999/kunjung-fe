@@ -348,11 +348,9 @@ export default function StaysDetail({ villa, date, setDate }: DetailProps) {
                 </div>
               </div>
 
-              <Link href={`/houses/villa/${villa.id}/reserve`} className="block">
-                <Button className="w-full bg-[#7A3E2C] hover:bg-[#693424] text-white rounded-lg py-8">
-                  <span className="text-xl xl:text-3xl font-secondary">Reserve</span>
-                </Button>
-              </Link>
+              <Button onClick={handleNext} className="w-full bg-[#7A3E2C] hover:bg-[#693424] text-white rounded-lg py-8">
+                <span className="text-xl xl:text-3xl font-secondary">Reserve</span>
+              </Button>
 
               <p className="text-sm text-center font-secondary font-bold text-black italic">You won’t be charged yet</p>
             </Card>

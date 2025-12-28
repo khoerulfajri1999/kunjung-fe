@@ -377,11 +377,11 @@ export default function ShootDetail({ villa, date, setDate }: DetailProps) {
               Prices include all fees
             </p>
 
-            <Link href={`/houses/villa/${villa.id}/reserve`} className="block">
-              <Button className="w-full bg-[#7A3E2C] hover:bg-[#693424] text-white rounded-lg py-8">
-                <span className="text-3xl font-secondary">Reserve</span>
+            
+              <Button onClick={handleNext} className="w-full bg-[#7A3E2C] hover:bg-[#693424] text-white rounded-lg py-8 lg:py-4 xl:py-8">
+                <span className="text-2xl lg:text-xl xl:text-3xl font-secondary">Reserve</span>
               </Button>
-            </Link>
+            
 
             <p className="text-[12px] text-center font-secondary text-black italic mt-2">You won’t be charged yet</p>
           </Card>
@@ -394,7 +394,7 @@ export default function ShootDetail({ villa, date, setDate }: DetailProps) {
                 border-t border-[#E7E6E2]
                 shadow-[0_-8px_30px_rgba(0,0,0,0.12)]
                 
-                lg:hidden
+                md:hidden
                 overflow-hidden
                     ${openSheet ? "h-[92vh] rounded-t-3xl" : "h-[96px] rounded-t-2xl"}
                 `}
