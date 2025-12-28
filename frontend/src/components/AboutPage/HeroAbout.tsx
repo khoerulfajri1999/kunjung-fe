@@ -4,7 +4,7 @@ import Image from "next/image";
 
 export default function HeroAbout() {
     return (
-        <div className="w-full mt-5">
+        <div className="w-full md:mt-5">
             <section className="relative w-full h-150 md:h-[800px]">
                 <Image
                     src="/images/hotel.jpg"

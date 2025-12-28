@@ -11,6 +11,7 @@ export default function ClientLayoutContent({
 }) {
     const pathname = usePathname();
     const isVillaDetailPage = pathname?.startsWith("/houses/villa/");
+    const isAboutPage = pathname?.startsWith("/about");
     const isVillaReservePage = pathname?.startsWith("/houses/villa/") && pathname?.includes("/reserve");
     const hideFooterMobile = isVillaReservePage;
 
@@ -20,7 +21,7 @@ export default function ClientLayoutContent({
 
     // Tentukan apakah layout perlu ditampilkan
     const hideLayout = isPhotosPage || isReservePage;
-    const mainPaddingClass = !hideLayout ? isVillaDetailPage ? "pt-0 md:pt-20"  : "pt-20" : "";
+    const mainPaddingClass = !hideLayout ? (isVillaDetailPage || isAboutPage ? "pt-0 md:pt-20" : "pt-20") : "";
 
     return (
       <>
