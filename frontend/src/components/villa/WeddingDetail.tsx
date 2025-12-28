@@ -302,15 +302,15 @@ export default function WeddingDetail({ villa, date, setDate }: DetailProps) {
           <div className="lg:col-span-1 mt-5">
             <Card className="hidden sticky top-2/12 py-10 px-10 rounded-xl shadow-xl bg-[#fcfbf7] border-[#E7E6E2] md:flex flex-col gap-6">
               <div>
-                <p className="text-[30px] font-primary text-center">We know that</p>
-                <h3 className="text-[30px] text-center font-primary font-semibold text-[#2D2A29] leading-snug">this is inconvenient</h3>
+                <p className="text-[30px] lg:text-[25px] xl:text-[30px] font-primary text-center">We know that</p>
+                <h3 className="text-[30px] lg:text-[25px] xl:text-[30px] text-center font-primary font-semibold text-[#2D2A29] leading-snug">this is inconvenient</h3>
               </div>
 
-              <p className="text-[12px] text-center font-secondary text-[#7E7A76] leading-relaxed">
+              <p className=" lg:text-[12px] text-center font-secondary text-[#7E7A76] leading-relaxed">
                 For this type of booking, prices and direct reservations aren’t available online due to the many details involved. Please contact us directly so we can assist you with the best available options.
               </p>
 
-              <p className="text-[15px] text-center font-secondary text-[#7E7A76] leading-relaxed">
+              <p className="lg:text-[15px] text-center font-secondary text-[#7E7A76] leading-relaxed">
                 Please make sure that you have checked the{" "}
                 <button type="button" onClick={() => setShowAvailabilityModal(true)} className="underline underline-offset-2 text-black font-semibold">
                   availability calendar
@@ -321,19 +321,26 @@ export default function WeddingDetail({ villa, date, setDate }: DetailProps) {
               <Link href="https://wa.me/6281234567890" target="_blank" className="block">
                 <Button
                   className="
-                                    w-full
+                                    w-1/3 
+                                    lg:w-full 
                                     bg-[#7A3E2C]
                                     hover:bg-[#693424]
                                     text-white
                                     rounded-lg
-                                    py-8
-                                    px-8
+                                    flex
+                                    mx-auto
+                                    py-7
+                                    px-7
+                                    lg:py-5
+                                    lg:px-5
+                                    xl:py-8
+                                    xl:px-8
                                 "
                 >
-                  <div className="w-full flex items-center justify-between gap-8">
-                    <span className="text-3xl font-secondary font-medium">Inquire</span>
+                  <div className="w-full flex items-center justify-center xl:justify-between gap-8">
+                    <span className="text-2xl lg:text-xl xl:text-3xl font-secondary font-medium">Inquire</span>
 
-                    <Image src="/images/whatsapp.png" alt="whatsapp" width={30} height={30} className="object-contain" />
+                    <Image src="/images/whatsapp.png" alt="whatsapp" width={30} height={30} className="w-5 sm:w-6 lg:w-5 xl:w-8 h-auto" />
                   </div>
                 </Button>
               </Link>
@@ -349,7 +356,7 @@ export default function WeddingDetail({ villa, date, setDate }: DetailProps) {
                 border-t border-[#E7E6E2]
                 shadow-[0_-8px_30px_rgba(0,0,0,0.12)]
                 transition-all duration-300 ease-in-out
-                lg:hidden
+                md:hidden
                 overflow-hidden
                     ${openSheet ? "h-[92vh] rounded-t-3xl" : "h-[96px] rounded-t-2xl"}
                 `}

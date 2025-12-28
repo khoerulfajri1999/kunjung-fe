@@ -12,9 +12,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 export default function ProductVillaSection() {
   return (
     <section className="max-w-9xl pb-12 lg:pt-12">
-      <h2 className="text-center text-[33px] md:text-[40px] font-semibold mb-12 font-primary">
-        You may also like
-      </h2>
+      <h2 className="text-center text-[33px] md:text-[40px] font-semibold mb-12 font-primary">You may also like</h2>
 
       {/* Swiper Carousel */}
       <div className="relative">
@@ -28,8 +26,12 @@ export default function ProductVillaSection() {
             prevEl: ".custom-prev-product",
           }}
           breakpoints={{
-            768: {
+            640: {
               slidesPerView: 2,
+              spaceBetween: 24,
+            },
+            768: {
+              slidesPerView: 3,
               spaceBetween: 24,
             },
             1024: {
@@ -41,18 +43,10 @@ export default function ProductVillaSection() {
         >
           {villas.slice(0, 8).map((villa) => (
             <SwiperSlide key={villa.id}>
-              <Link
-                href={`/houses/villa/${villa.id}`}
-                className="flex flex-col cursor-pointer hover:scale-[1.02] transition-transform duration-300 block"
-              >
+              <Link href={`/houses/villa/${villa.id}`} className="flex flex-col cursor-pointer hover:scale-[1.02] transition-transform duration-300 block">
                 {/* Image */}
                 <div className="w-full h-64 relative mb-4">
-                  <Image
-                    src={villa.image}
-                    alt={villa.name}
-                    fill
-                    className="object-cover rounded-sm"
-                  />
+                  <Image src={villa.image} alt={villa.name} fill className="object-cover rounded-sm" />
                 </div>
 
                 {/* Location */}
@@ -66,14 +60,10 @@ export default function ProductVillaSection() {
                 </div>
 
                 {/* Title */}
-                <h3 className="text-3xl font-semibold text-gray-900 mb-2">
-                  {villa.name}
-                </h3>
+                <h3 className="text-3xl font-semibold text-gray-900 mb-2">{villa.name}</h3>
 
                 {/* Description */}
-                <p className="text-gray-600 text-base line-clamp-3 mb-4">
-                  {villa.description}
-                </p>
+                <p className="text-gray-600 text-base line-clamp-3 mb-4">{villa.description}</p>
 
                 {/* Price */}
                 <div className="flex justify-between text-base text-gray-800">
